@@ -1,0 +1,1365 @@
+{
+  "oerStandard": "5R-OER-Governance-Pack-v2.2",
+  "zeroCdnOfflineBundle": true,
+  "governance": {
+    "version": "2.2.0",
+    "releaseDate": "2026-12-26",
+    "lastReviewDate": "2026-12-26",
+    "reviewStatusLabel": "بانتظار تحكيم علمي ولغوي مستقل",
+    "doiStatus": "قيد التخصيص (يُوصى بإصدار DOI مجاني عبر Zenodo بعد رفع المستودع على GitHub)",
+    "recommendedRepositoryPath": "https://github.com/<username>/respiratory-system-oer-5r",
+    "citationAr": "عودة، علاء (2026). «رحلة الهواء في الجهاز التّنفّسيّ — حقيبة تعليمية مفتوحة محلية دون CDN (5R OER)» (الإصدار 2.2.0). رخصة المشاع الإبداعي نَسب المُصنَّف 4.0 دولي (CC BY 4.0).",
+    "citationEn": "Odeh, A. (2026). Air Journey in the Respiratory System — Zero-CDN Local Offline 5R Open Educational Resource (Version 2.2.0). Licensed under CC BY 4.0.",
+    "attributionBlockAr": "رحلة الهواء في الجهاز التّنفّسيّ — إعداد: الأستاذ علاء عودة (2026)، الإصدار 2.2.0، مرخّص بموجب رخصة المشاع الإبداعي نَسب المُصنَّف 4.0 دولي (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/deed.ar",
+    "keywordsAr": [
+      "الجهاز التّنفّسيّ",
+      "رحلة الهواء",
+      "الشهيق والزفير",
+      "العلوم والحياة",
+      "الصف الرابع الأساسي",
+      "المنهاج الفلسطيني",
+      "مصدر تعليمي مفتوح",
+      "الحريات الخمس 5R",
+      "حزمة محلية دون CDN",
+      "إتاحة قارئ الشاشة ولوحة المفاتيح",
+      "نسخة خفيفة للطباعة",
+      "تعلم تفاعلي",
+      "CC BY 4.0"
+    ]
+  },
+  "changelog": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-26",
+      "summary": "تعزيز الإسناد والبدائل النصية والنسخة الخفيفة للطباعة والتقويم التفسيري ومؤشر تقدّم الطالب",
+      "tags": [
+        "إتاحة",
+        "مصادر وحقوق",
+        "تقويم وتغذية",
+        "بديل خفيف",
+        "أداء/خصوصية",
+        "لغوية"
+      ],
+      "changes": [
+        "مصادر وحقوق: إظهار عمود متطلب الإسناد والملاحظات بوضوح في جميع عروض جدول المصادر والحقوق (20 سجلاً)، وإضافة صندوق «إسناد CC BY 4.0 جاهز للنسخ».",
+        "بدائل ثلاثية الأبعاد: إضافة وصف نصي وجدول منظم ثابت لكل من مجسم الجهاز التّنفّسيّ ونموذج القارورة والبالونين، وملخّص نصي لمراحل اللعبة الخمس دون الحاجة إلى WebGL.",
+        "بديل منخفض الموارد للطباعة: إنشاء الكتيّب الخفيف القابل للطباعة (docs/LITE-PRINTABLE-PACK.html وتبويب 7 داخل ملف HTML الواحد) مع ملف النص البديل والتعليمات (TXT بترميز UTF-8).",
+        "تقويم وتغذية راجعة: إضافة تغذية راجعة تفسيرية تحت كل بند في ورقة العمل المفتوحة، وإظهار معايير التصحيح التفصيلية (22 درجة موضوعية + 16 درجة لسلّم التقدير = 38 درجة).",
+        "دليل المعلم المختصر: إضافة بطاقة ملخّص صفحة واحدة (نواتج التعلم، الزمن المتوقع 200 دقيقة، الخطوات الصفية، توظيف القصة والفيديو واللعبة، وآلية التقويم).",
+        "أداء وتوافق وخصوصية وتقدّم الطالب: إضافة مصفوفة توافق Chrome وFirefox وEdge على الحاسوب واللوحي والهاتف، وتنبيه خصوصية صريح للطالب، ومؤشر تقدّم محلي دون إنترنت مع زر إعادة المحاولة.",
+        "مراجعة لغوية: توحيد كتابة المصطلحات (الجهاز التّنفّسيّ، سلّم التقدير، تخطَّ إلى) وعلامات الترقيم العربية (، ؛ : «» .) في الواجهات والتقارير."
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-26",
+      "summary": "حزمة محلية مكتملة دون أي CDN + جدول مصادر وحقوق تفصيلي + تقرير اختبار إتاحة موثق",
+      "tags": [
+        "إتاحة",
+        "مصادر وحقوق",
+        "أداء/خصوصية"
+      ],
+      "changes": [
+        "إزالة جميع روابط CDN الخارجية (Tailwind Play CDN، Google Fonts، jsDelivr Three.js) من الحزمة المحلية وجميع ملفات التصدير ومن index.html.",
+        "تجميع ملف تنسيقات محلي ثابت (vendor/css/oer-offline.css — Tailwind CSS v4، 29 KB) وتضمينه داخلياً في ملف HTML الواحد.",
+        "تضمين مكتبة Three.js v0.187.0 وOrbitControls.js محلياً (vendor/three/) مع نص رخصة MIT لعمل المجسم واللعبة ثلاثية الأبعاد دون إنترنت.",
+        "إضافة جدول مصادر وحقوق تفصيلي لكل ملف وأصل ومكتبة برمجية بصيغ HTML قابلة للطباعة وCSV (UTF-8) وJSON.",
+        "إضافة تقرير اختبار موثق لقارئ الشاشة ولوحة المفاتيح (فحص آلي ساكن + بروتوكول NVDA/VoiceOver بشري قابل للتعبئة والتصدير) مرتبط بمعايير WCAG 2.2.",
+        "إضافة روابط «تخطَّ إلى المحتوى الرئيسي»، وحلقات تركيز مرئية (:focus-visible)، ودعم تفضيل تقليل الحركة (prefers-reduced-motion)."
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-26",
+      "summary": "تطوير شامل للحوكمة والتقويم والإتاحة والتوثيق والبدائل التقنية",
+      "tags": [
+        "إتاحة",
+        "تقويم وتغذية",
+        "مصادر وحقوق"
+      ],
+      "changes": [
+        "إضافة سجل توثيق حقوق جميع الأصول (الصور، الفيديو، الصوت الإجرائي، المجسمات 3D، الخطوط، المرجع المنهجي).",
+        "إضافة بديل تفاعلي كامل ثنائي الأبعاد (SVG) لمجسم الجهاز التّنفّسيّ ونموذج القارورة يعمل دون إنترنت وبدون WebGL.",
+        "إضافة مصفوفة نواتج تعلم قابلة للقياس وربطها بكل مورد وتقويم.",
+        "إضافة اختبار قبلي واختبار ختامي مع تغذية راجعة تفسيرية لكل خيار ومقارنة التحسّن.",
+        "إضافة دليل معلم مفصل (5 حصص)، وسلّم تقدير تحليلي تفاعلي للمهمة الكتابية (16 درجة)، وأنشطة إثرائية وعلاجية.",
+        "إضافة سياسة خصوصية واضحة، وسجل مراجعة علمية ولغوية مستقل، وبيانات وصفية Schema.org وDublin Core.",
+        "إضافة قائمة اختبار قارئ الشاشة ولوحة المفاتيح، ودعم ثنائي اللغة (AR/EN)، وقالب JSON لإعادة الاستخدام في دروس أخرى.",
+        "إصلاح ترميز JSON داخل ملف HTML الواحد الشامل لضمان عمل جميع الموارد المدمجة داخل المنصات التعليمية."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-18",
+      "summary": "إعادة ترتيب الموارد التعليمية والتغذية التكيفية وتصدير الحزمة الكاملة",
+      "tags": [
+        "تقويم وتغذية",
+        "أداء/خصوصية"
+      ],
+      "changes": [
+        "اعتماد التسلسل التعليمي: القصة 3D ← الفيديو 5R ← الوضع النصي ← ورقة العمل 5R ← اللعبة 3D.",
+        "تطبيق التغذية التكيفية عند الخطأ (0 نقاط مع توضيح الإجابة ثم سؤال معاد صياغته).",
+        "إضافة تصدير حزمة ZIP كاملة وتصدير ملف HTML واحد شامل."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "summary": "الإصدار التأسيسي للمصدر التعليمي المفتوح",
+      "tags": [
+        "بديل خفيف"
+      ],
+      "changes": [
+        "بناء لعبة الجهاز التّنفّسيّ ثلاثية الأبعاد مع الوضع النصي البديل وإرسال العلامة عبر postMessage.",
+        "إعداد ورقة العمل المفتوحة، والقصة التفاعلية 3D، والفيديو التفاعلي بترجمة عربية VTT/SRT."
+      ]
+    }
+  ],
+  "assetsRegistry": [
+    {
+      "id": "asset-curriculum",
+      "category": "curriculum",
+      "categoryLabel": "مرجع منهجي",
+      "name": "كتاب العلوم والحياة ودليل المعلم (الصف الرابع — الفصل الأول، الطبعة الرابعة 2020)",
+      "pathOrSource": "وزارة التربية والتعليم الفلسطينية — مركز المناهج (الدرس السادس: الجهاز التنفسي، ص 40–46 / دليل المعلم ص 53–56)",
+      "license": "حقوق الطبع محفوظة لوزارة التربية والتعليم الفلسطينية (الاستخدام التعليمي المرجعي)",
+      "attributionNote": "استُخدمت الأهداف والمفاهيم والأنشطة مرجعاً علمياً، وأُعيدت صياغة المحتوى التفاعلي بالكامل ضمن المورد.",
+      "status": "verified"
+    },
+    {
+      "id": "asset-story-imgs",
+      "category": "image",
+      "categoryLabel": "صور القصة (6 فصول)",
+      "name": "رسومات فصول قصة «نَسَمة في الجهاز التنفسي» (story_ch1 إلى story_ch6)",
+      "pathOrSource": "/src/assets/images/story_ch1_schoolyard_*.jpg … story_ch6_exhale_freedom_*.jpg",
+      "license": "CC BY 4.0 (منتجة خصيصاً لهذا المورد المفتوح)",
+      "attributionNote": "لا تتضمن شعارات أو شخصيات تجارية محمية؛ قابلة لإعادة الاستخدام والنسب للأستاذ علاء عودة.",
+      "status": "verified"
+    },
+    {
+      "id": "asset-ws-imgs",
+      "category": "image",
+      "categoryLabel": "صور ورقة العمل (5 لوحات)",
+      "name": "اللوحة التشريحية، مقارنة الشهيق والزفير، تنفس الحيوانات، والعادات الصحية",
+      "pathOrSource": "/src/assets/images/respiratory_anatomy_plate_*.jpg … respiratory_healthy_habits_*.jpg",
+      "license": "CC BY 4.0 (منتجة خصيصاً لهذا المورد المفتوح)",
+      "attributionNote": "تُرفق بنص بديل وصفي (alt) ومضمنة كـ Base64 عند تصدير ملف HTML أو ZIP.",
+      "status": "verified"
+    },
+    {
+      "id": "asset-video",
+      "category": "video",
+      "categoryLabel": "ملف الفيديو التفاعلي",
+      "name": "فيديو «رحلة جزيء الهواء داخل جسم الإنسان» (~90 ثانية، MP4، 7.8 MB)",
+      "pathOrSource": "/assets/aistudio/______________________________1__af933d46.mp4",
+      "license": "مرفق من صاحب المورد — يُوصى بتأكيد خلو المسار الصوتي والموسيقى من أي قيود طرف ثالث عند النشر العام",
+      "attributionNote": "أُضيف له 8 فصول، ونقاط فحص تفاعلية، وترجمة عربية VTT/SRT مستقلة، ونص كامل قابل للبحث.",
+      "status": "document-pending"
+    },
+    {
+      "id": "asset-audio",
+      "category": "audio",
+      "categoryLabel": "المؤثرات الصوتية",
+      "name": "مؤثرات النجاح والخطأ والتفاعل داخل اللعبة",
+      "pathOrSource": "مولّدة برمجياً لحظياً عبر Web Audio API (src/audio/soundEffects.ts)",
+      "license": "CC BY 4.0 / ملك عام برمجي (دون أي ملفات صوتية خارجية)",
+      "attributionNote": "صفر ملفات خارجية، وتعمل بالكامل دون إنترنت مع زر كتم/تشغيل.",
+      "status": "verified"
+    },
+    {
+      "id": "asset-3d",
+      "category": "3d",
+      "categoryLabel": "المجسمات ثلاثية الأبعاد",
+      "name": "مجسم الجهاز التنفسي التشريحي، نموذج القارورة والبالونين، وعالم اللعبة 3D",
+      "pathOrSource": "هندسة ثلاثية الأبعاد إجرائية باستخدام مكتبة Three.js (MIT License)",
+      "license": "CC BY 4.0 (النماذج البرمجية) + MIT (مكتبة Three.js)",
+      "attributionNote": "مبنية برمجياً دون تحميل ملفات GLB/FBX خارجية محمية بحقوق، ولها بديل تفاعلي ثنائي الأبعاد (SVG) للاتصال الضعيف.",
+      "status": "verified"
+    },
+    {
+      "id": "asset-fonts",
+      "category": "font",
+      "categoryLabel": "الخطوط الطباعية",
+      "name": "خطوط النظام العربية المحلية (دون تحميل خارجي)",
+      "pathOrSource": "Segoe UI / Noto Sans Arabic / Tahoma / Arial / system-ui (مع دعم Cairo وTajawal إن وُجدا محلياً)",
+      "license": "خطوط نظام محلية — صفر طلبات شبكة إلى Google Fonts",
+      "attributionNote": "أُزيلت جميع روابط Google Fonts الخارجية لتعزيز الخصوصية التقنية والعمل الكامل دون إنترنت.",
+      "status": "verified"
+    }
+  ],
+  "detailedSourcesTable": [
+    {
+      "id": "SRC-01",
+      "assetName": "كتاب العلوم والحياة ودليل المعلم (الصف الرابع — ف1، ط4 2020)",
+      "category": "مرجع منهجي",
+      "exactPath": "الدرس السادس: الجهاز التنفسي، ص 40–46 / دليل المعلم ص 53–56",
+      "bundleLocation": "مرجع علمي خارجي (غير معاد توزيعه داخل الحزمة)",
+      "formatAndSize": "مطبوع / PDF مرجعي",
+      "creatorOrOrigin": "وزارة التربية والتعليم الفلسطينية — مركز المناهج",
+      "license": "حقوق الطبع محفوظة (استخدام تعليمي مرجعي)",
+      "attributionRequired": "نعم — إسناد علمي للمنهاج المعتمد",
+      "offlineBundled": "لا (أُعيدت صياغة المحتوى بالكامل)",
+      "rightsStatus": "reference-only",
+      "notes": "استُخدمت المفاهيم والأهداف للتحقق من المواءمة المنهجية دون نسخ صفحات محمية."
+    },
+    {
+      "id": "SRC-02",
+      "assetName": "صورة الفصل 1 للقصة: ساحة المدرسة",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/story_ch1_schoolyard_1796977638866.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 1-story-3d.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (1.2 MB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt)؛ خالية من شعارات تجارية."
+    },
+    {
+      "id": "SRC-03",
+      "assetName": "صورة الفصل 2 للقصة: بوابة الأنف",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/story_ch2_nasal_gate_1796977627565.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 1-story-3d.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (1.02 MB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt) يصف تنقية الهواء وترطيبه."
+    },
+    {
+      "id": "SRC-04",
+      "assetName": "صورة الفصل 3 للقصة: البلعوم والحنجرة",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/story_ch3_pharynx_larynx_1796977626841.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 1-story-3d.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (817 KB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt)."
+    },
+    {
+      "id": "SRC-05",
+      "assetName": "صورة الفصل 4 للقصة: نفق القصبة الهوائية",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/story_ch4_trachea_tunnel_1796977627477.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 1-story-3d.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (1.09 MB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt)."
+    },
+    {
+      "id": "SRC-06",
+      "assetName": "صورة الفصل 5 للقصة: تبادل الغازات في الرئتين",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/story_ch5_lungs_exchange_1796977627379.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 1-story-3d.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (969 KB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt)."
+    },
+    {
+      "id": "SRC-07",
+      "assetName": "صورة الفصل 6 للقصة: رحلة الزفير والحرية",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/story_ch6_exhale_freedom_1796977630284.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 1-story-3d.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (1.15 MB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt)."
+    },
+    {
+      "id": "SRC-08",
+      "assetName": "اللوحة التشريحية للجهاز التنفسي (ورقة العمل)",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/respiratory_anatomy_plate_1796977126792.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 4-worksheet-5r.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (739 KB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "لوحة نشاط التسمية (1–6) مرفقة ببديل 2D SVG تفاعلي."
+    },
+    {
+      "id": "SRC-09",
+      "assetName": "لوحة مقارنة الشهيق والزفير",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/breathing_mechanics_compare_1796977127102.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 4-worksheet-5r.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (655 KB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل وجدول مقارنة نصي قابل للطباعة."
+    },
+    {
+      "id": "SRC-10",
+      "assetName": "لوحة تنفس الحيوانات (الماعز والطائر)",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/animals_goat_bird_respiration_1796977128775.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 4-worksheet-5r.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (836 KB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt)."
+    },
+    {
+      "id": "SRC-11",
+      "assetName": "لوحة تنفس الحيوانات (السمكة والضفدع)",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/animals_fish_frog_respiration_1796977128309.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 4-worksheet-5r.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (822 KB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بوصف نصي بديل (alt)."
+    },
+    {
+      "id": "SRC-12",
+      "assetName": "لوحة العادات الصحية للمحافظة على الجهاز التنفسي",
+      "category": "صورة تعليمية",
+      "exactPath": "src/assets/images/respiratory_healthy_habits_1796977128838.jpg",
+      "bundleLocation": "مضمَّنة Base64 داخل 4-worksheet-5r.html وملف HTML الواحد",
+      "formatAndSize": "JPEG (1.02 MB)",
+      "creatorOrOrigin": "إنتاج خاص بالمورد المفتوح (الأستاذ علاء عودة)",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة مع رابط الرخصة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مرفقة بقائمة نصية قابلة للتنفيذ والطباعة."
+    },
+    {
+      "id": "SRC-13",
+      "assetName": "فيديو «رحلة جزيء الهواء داخل جسم الإنسان»",
+      "category": "فيديو + مسار صوتي",
+      "exactPath": "public/assets/aistudio/______________________________1__af933d46.mp4",
+      "bundleLocation": "media/respiratory-air-journey.mp4 ومضمَّن Base64 داخل 2-video-5r.html",
+      "formatAndSize": "MP4 (7.72 MB / ~90 ثانية)",
+      "creatorOrOrigin": "مرفق من صاحب المورد (الأستاذ علاء عودة)",
+      "license": "معلّق التحقق الصوتي النهائي قبل النشر العام",
+      "attributionRequired": "نسب للمؤلف مع تأكيد خلو الصوت/الموسيقى من حقوق طرف ثالث",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "pending-confirmation",
+      "notes": "يتطلب تأكيداً كتابياً من المؤلف بشأن خلو التعليق أو الموسيقى الخلفية من قيود طرف ثالث."
+    },
+    {
+      "id": "SRC-14",
+      "assetName": "ملفات الترجمة العربية والنص الكامل للفيديو",
+      "category": "إتاحة وترجمة",
+      "exactPath": "src/data/videoData.ts",
+      "bundleLocation": "source-data-5r/subtitles-ar.vtt و subtitles-ar.srt",
+      "formatAndSize": "WebVTT / SRT (UTF-8)",
+      "creatorOrOrigin": "الأستاذ علاء عودة",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "متزامنة مع الفصول الثمانية وتدعم قارئات الشاشة وضعاف السمع."
+    },
+    {
+      "id": "SRC-15",
+      "assetName": "المؤثرات الصوتية التفاعلية (نجاح/خطأ/قفز/جمع)",
+      "category": "صوت إجرائي",
+      "exactPath": "src/audio/soundEffects.ts",
+      "bundleLocation": "مولّدة برمجياً لحظياً عبر Web Audio API",
+      "formatAndSize": "شيفرة TypeScript/JS (0 KB صوت خارجي)",
+      "creatorOrOrigin": "الأستاذ علاء عودة",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة",
+      "offlineBundled": "نعم (لا ملفات خارجية)",
+      "rightsStatus": "verified",
+      "notes": "تعمل دون إنترنت مع زر كتم/تشغيل واضح."
+    },
+    {
+      "id": "SRC-16",
+      "assetName": "المجسمات ثلاثية الأبعاد والبديل التفاعلي ثنائي الأبعاد (SVG)",
+      "category": "نماذج 3D و 2D",
+      "exactPath": "src/game/WorldScene.ts · src/components/Worksheet3DViewer.tsx",
+      "bundleLocation": "هندسة إجرائية داخل 4-worksheet-5r.html و 5-game-3d.html",
+      "formatAndSize": "WebGL / Inline SVG",
+      "creatorOrOrigin": "الأستاذ علاء عودة",
+      "license": "CC BY 4.0",
+      "attributionRequired": "نسب للأستاذ علاء عودة",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "لا تستخدم ملفات GLB/FBX خارجية؛ متاحة مع بديل 2D SVG عند ضعف الأجهزة أو غياب WebGL."
+    },
+    {
+      "id": "SRC-17",
+      "assetName": "مكتبة Three.js v0.187.0 و OrbitControls.js و RoomEnvironment.js",
+      "category": "مكتبة برمجية محلية",
+      "exactPath": "public/vendor/three/three.module.js · OrbitControls.js · RoomEnvironment.js",
+      "bundleLocation": "vendor/three/ داخل حزمة ZIP المحلية ومضمَّنة اختيارياً في ملف HTML الواحد",
+      "formatAndSize": "ESM JS (731 KB + 20 KB + 2 KB)",
+      "creatorOrOrigin": "Three.js Authors (mrdoob et al.)",
+      "license": "MIT License",
+      "attributionRequired": "الاحتفاظ بملف vendor/three/LICENSE-THREE.txt",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "مجمَّعة ومصغَّرة محلياً عبر esbuild لإزالة أي اعتماد على jsDelivr."
+    },
+    {
+      "id": "SRC-18",
+      "assetName": "ملف تنسيقات Tailwind CSS v4.3.3 المجمَّع محلياً",
+      "category": "مكتبة تنسيقات محلية",
+      "exactPath": "public/vendor/css/oer-offline.css · src/utils/offlineCss.ts",
+      "bundleLocation": "assets/css/oer-offline.css ومضمَّن في ملف HTML الواحد",
+      "formatAndSize": "CSS مضغوط (~29 KB)",
+      "creatorOrOrigin": "Tailwind Labs, Inc.",
+      "license": "MIT License",
+      "attributionRequired": "الاحتفاظ بملف assets/css/LICENSE-TAILWIND.txt",
+      "offlineBundled": "نعم (100% محلي)",
+      "rightsStatus": "verified",
+      "notes": "يُغني تماماً عن tailwind play CDN ويحوي قواعد الطباعة والإتاحة وتركيز لوحة المفاتيح."
+    },
+    {
+      "id": "SRC-19",
+      "assetName": "الخطوط العربية المستخدمة في الحزمة المحلية",
+      "category": "خطوط طباعية",
+      "exactPath": "مكدّس خطوط النظام المحلية",
+      "bundleLocation": "assets/css/oer-offline.css",
+      "formatAndSize": "System Fonts (0 KB خارجي)",
+      "creatorOrOrigin": "نظام تشغيل المستخدم",
+      "license": "مرخصة ضمن نظام التشغيل (دون طلبات شبكة)",
+      "attributionRequired": "لا يتطلب إسناداً خارجياً",
+      "offlineBundled": "نعم (صفر Google Fonts)",
+      "rightsStatus": "verified",
+      "notes": "يستخدم Cairo/Tajawal إن وُجدا محلياً، وإلا يعتمد تلقائياً على Segoe UI / Noto Sans Arabic / Tahoma."
+    },
+    {
+      "id": "SRC-20",
+      "assetName": "أداة ضغط الحزم JSZip v3.10.2 (وقت التصدير فقط)",
+      "category": "مكتبة تصدير",
+      "exactPath": "node_modules/jszip",
+      "bundleLocation": "لا تُحمَّل في المتصفح عند عرض المورد المحلي",
+      "formatAndSize": "ترخيص مرفق في docs/licenses/LICENSE-JSZIP.txt",
+      "creatorOrOrigin": "Stuart Knightley & JSZip contributors",
+      "license": "MIT / GPLv3 dual license",
+      "attributionRequired": "مرفق في ملف التراخيص",
+      "offlineBundled": "وقت بناء الحزمة فقط",
+      "rightsStatus": "verified",
+      "notes": "تُستخدم فقط لتوليد ملف ZIP عند ضغط زر التحميل."
+    }
+  ],
+  "learningOutcomes": [
+    {
+      "code": "LO-1",
+      "bloomLevel": "التذكّر",
+      "outcomeText": "أن يسمّي الطالب الجهاز المسؤول عن تنظيم عملية التنفس في جسم الإنسان بدقة.",
+      "storyRef": "الفصل 1 (ساحة المدرسة)",
+      "videoRef": "الفصل 1 (00:00–00:13)",
+      "textRef": "القصة الافتتاحية",
+      "worksheetRef": "مقدمة الورقة + الأهداف",
+      "gameRef": "البداية والهدف العام",
+      "assessmentRef": "القبلي س1 / الختامي س1"
+    },
+    {
+      "code": "LO-2",
+      "bloomLevel": "التذكّر والفهم",
+      "outcomeText": "أن يحدّد الطالب أجزاء الجهاز التنفسي الستة بالترتيب الصحيح من الأنف حتى الحجاب الحاجز.",
+      "storyRef": "الفصول 2–5",
+      "videoRef": "الفصول 2–6 (00:13–01:12)",
+      "textRef": "نشاط مطابقة الأعضاء",
+      "worksheetRef": "نشاط 1 (التسمية) + مجسم 3D/2D",
+      "gameRef": "المراحل 1–5",
+      "assessmentRef": "القبلي س2 / الختامي س2"
+    },
+    {
+      "code": "LO-3",
+      "bloomLevel": "الفهم والتطبيق",
+      "outcomeText": "أن يفسّر الطالب سبب أفضلية التنفس عبر الأنف ودور كل عضو في رحلة الهواء.",
+      "storyRef": "الفصل 2 + الفصل 4",
+      "videoRef": "الفصل 2 + نقطة الفحص 1",
+      "textRef": "الأسئلة 1–4 + التغذية التكيفية",
+      "worksheetRef": "نشاط 2 (المطابقة + نفكّر معاً)",
+      "gameRef": "المرحلتان 1 و3",
+      "assessmentRef": "القبلي س3 / الختامي س3"
+    },
+    {
+      "code": "LO-4",
+      "bloomLevel": "التحليل والمقارنة",
+      "outcomeText": "أن يقارن الطالب بين عمليتي الشهيق والزفير من حيث حركة الهواء والقفص الصدري والحجاب الحاجز.",
+      "storyRef": "الفصل 6 (الزفير)",
+      "videoRef": "الفصل 7 (01:12–01:22)",
+      "textRef": "المرحلة 5 والتلخيص",
+      "worksheetRef": "نشاط 3 (المقارنة + نموذج القارورة 3D/2D)",
+      "gameRef": "المرحلة 5",
+      "assessmentRef": "القبلي س4 / الختامي س4"
+    },
+    {
+      "code": "LO-5",
+      "bloomLevel": "التمييز والتركيب",
+      "outcomeText": "أن يميّز الطالب اختلاف أعضاء التنفس لدى بعض الحيوانات ويعبّر عن رحلة الهواء كتابياً.",
+      "storyRef": "سرد القصة كنموذج كتابي",
+      "videoRef": "الخاتمة والتوسّع",
+      "textRef": "التلخيص الذاتي",
+      "worksheetRef": "نشاط 4 (الحيوانات) + نشاط 5 (المهمة الكتابية)",
+      "gameRef": "ربط الحقيبة الكاملة",
+      "assessmentRef": "القبلي س5 / الختامي س5 + سلّم التقدير"
+    }
+  ],
+  "preTest": [
+    {
+      "id": "pre-1",
+      "outcomeCode": "LO-1",
+      "prompt": "1. ما اسم الجهاز الذي ينظّم عملية دخول الهواء وخروجه في جسم الإنسان؟",
+      "options": [
+        {
+          "id": "pre-1a",
+          "label": "الجهاز الهضمي",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الجهاز الهضمي مسؤول عن هضم الطعام وامتصاصه، أما تنظيم التنفس فهو وظيفة الجهاز التنفسي."
+        },
+        {
+          "id": "pre-1b",
+          "label": "الجهاز التنفسي",
+          "isCorrect": true,
+          "explanation": "إجابة صحيحة! الجهاز التنفسي هو المسؤول عن إدخال الأكسجين وإخراج الفضلات الغازية خلال عمليتي الشهيق والزفير."
+        },
+        {
+          "id": "pre-1c",
+          "label": "الجهاز العظمي",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الجهاز العظمي يحمي الجسم ويدعمه (مثل القفص الصدري الذي يحمي الرئتين)، لكنه لا ينظم عملية التنفس."
+        }
+      ]
+    },
+    {
+      "id": "pre-2",
+      "outcomeCode": "LO-2",
+      "prompt": "2. أيّ مما يلي يمثّل الترتيب الصحيح لمرور الهواء عند دخوله؟",
+      "options": [
+        {
+          "id": "pre-2a",
+          "label": "الأنف ← البلعوم ← الحنجرة ← القصبة الهوائية ← الرئتان",
+          "isCorrect": true,
+          "explanation": "أحسنت! هذا هو المسار التشريحي الصحيح للهواء من لحظة دخوله عبر الأنف حتى وصوله إلى الرئتين."
+        },
+        {
+          "id": "pre-2b",
+          "label": "الأنف ← الرئتان ← القصبة الهوائية ← الحنجرة",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ لا يصل الهواء إلى الرئتين قبل مروره بالبلعوم والحنجرة والقصبة الهوائية."
+        },
+        {
+          "id": "pre-2c",
+          "label": "الفم ← الحجاب الحاجز ← الرئتان",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الحجاب الحاجز عضلة أسفل الرئتين تساعد في حركة التنفس، ولا يمرّ الهواء داخلها."
+        }
+      ]
+    },
+    {
+      "id": "pre-3",
+      "outcomeCode": "LO-3",
+      "prompt": "3. لماذا يُفضَّل دخول الهواء عبر الأنف بدل الفم؟",
+      "options": [
+        {
+          "id": "pre-3a",
+          "label": "لأن الأنف يمضغ الهواء قبل دخوله",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ المضغ وظيفة الأسنان في الفم للطعام، وليس للأنف أو الهواء."
+        },
+        {
+          "id": "pre-3b",
+          "label": "لأن الأنف يحوي شعيرات وغشاءً مخاطياً ينقيان الهواء ويرطبانه",
+          "isCorrect": true,
+          "explanation": "ممتاز! تحجز الشعيرات والغشاء المخاطي الغبار وترطب الهواء فتمنع جفاف الحلق خصوصاً عند الأطفال."
+        },
+        {
+          "id": "pre-3c",
+          "label": "لأن الفم يتصل بالرئتين مباشرة دون حنجرة",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الهواء الداخل عبر الفم يمر أيضاً بالبلعوم والحنجرة والقصبة، لكنه لا يُنقّى ولا يُرطّب كما في الأنف."
+        }
+      ]
+    },
+    {
+      "id": "pre-4",
+      "outcomeCode": "LO-4",
+      "prompt": "4. ماذا يحدث للقفص الصدري والحجاب الحاجز عند أخذ شهيق عميق؟",
+      "options": [
+        {
+          "id": "pre-4a",
+          "label": "يتسع القفص الصدري ويهبط الحجاب الحاجز",
+          "isCorrect": true,
+          "explanation": "صحيح! عند الشهيق يهبط الحجاب الحاجز ويتسع القفص الصدري مما يسمح بامتلاء الرئتين بالهواء."
+        },
+        {
+          "id": "pre-4b",
+          "label": "يضيق القفص الصدري ويرتفع الحجاب الحاجز",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ هذا ما يحدث أثناء عملية الزفير (خروج الهواء)، وليس أثناء الشهيق."
+        },
+        {
+          "id": "pre-4c",
+          "label": "يبقيان ثابتين تماماً دون أي حركة",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ حركة القفص الصدري والحجاب الحاجز ضرورية لحدوث الشهيق والزفير كما يوضح نموذج القارورة والبالونين."
+        }
+      ]
+    },
+    {
+      "id": "pre-5",
+      "outcomeCode": "LO-5",
+      "prompt": "5. كيف تتنفّس السمكة داخل الماء؟",
+      "options": [
+        {
+          "id": "pre-5a",
+          "label": "عبر الخياشيم التي تستخلص الأكسجين من الماء",
+          "isCorrect": true,
+          "explanation": "إجابة صحيحة! تختلف الأجهزة التنفسية عند الحيوانات؛ فتتنفّس الأسماك عبر الخياشيم الملائمة للعيش في الماء."
+        },
+        {
+          "id": "pre-5b",
+          "label": "عبر الرئتين فقط مثل الماعز",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الماعز من الثدييات وتتنفس بالرئتين، أما الأسماك فتستخدم الخياشيم."
+        },
+        {
+          "id": "pre-5c",
+          "label": "السمكة لا تحتاج إلى الأكسجين",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ جميع الكائنات الحية تحتاج إلى الأكسجين للحصول على الطاقة اللازمة لحياتها."
+        }
+      ]
+    }
+  ],
+  "postTest": [
+    {
+      "id": "post-1",
+      "outcomeCode": "LO-1",
+      "prompt": "1. بعد انتهاء نشاط «الرياضة صحة ونشاط»، ما الجهاز الذي نظّم تسارع تنفّس الطلبة؟",
+      "options": [
+        {
+          "id": "post-1a",
+          "label": "الجهاز التنفسي",
+          "isCorrect": true,
+          "explanation": "أحسنت! عند الجري يزداد احتياج الجسم للأكسجين فينظّم الجهاز التنفسي سرعة الشهيق والزفير."
+        },
+        {
+          "id": "post-1b",
+          "label": "الجهاز الهضمي",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الجهاز الهضمي يتعامل مع الغذاء، أما تزويد الجسم بالأكسجين وتخليصه من الفضلات الغازية فمهمة الجهاز التنفسي."
+        },
+        {
+          "id": "post-1c",
+          "label": "الجلد فقط",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ يتنفس الإنسان عبر الجهاز التنفسي وليس الجلد."
+        }
+      ]
+    },
+    {
+      "id": "post-2",
+      "outcomeCode": "LO-2",
+      "prompt": "2. ما العضو الذي يأتي مباشرة بعد البلعوم ويساعد الإنسان أيضاً على النطق؟",
+      "options": [
+        {
+          "id": "post-2a",
+          "label": "الرئتان",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الرئتان هما محطة تبادل الغازات في نهاية المسار ولا تحتويان على الأوتار الصوتية."
+        },
+        {
+          "id": "post-2b",
+          "label": "الحنجرة",
+          "isCorrect": true,
+          "explanation": "إجابة ممتازة! الحنجرة تقع بعد البلعوم وتسهّل دخول الهواء للقصبة الهوائية وتضم الأوتار الصوتية المساعدة على النطق."
+        },
+        {
+          "id": "post-2c",
+          "label": "الأنف",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ الأنف هو بوابة الدخول الأولى قبل البلعوم، وليس بعده."
+        }
+      ]
+    },
+    {
+      "id": "post-3",
+      "outcomeCode": "LO-3",
+      "prompt": "3. أين تحدث عملية تبادل الغازات بين الهواء والدم؟",
+      "options": [
+        {
+          "id": "post-3a",
+          "label": "في القصبة الهوائية",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ القصبة الهوائية أنبوب مدعّم بحلقات غضروفية لتسهيل مرور الهواء إلى الرئتين فقط."
+        },
+        {
+          "id": "post-3b",
+          "label": "في الرئتين",
+          "isCorrect": true,
+          "explanation": "صحيح! تقوم الرئتان بتبادل الغازات بين الهواء الداخل والدم لتزويد الجسم بالأكسجين والتخلص من الفضلات الغازية."
+        },
+        {
+          "id": "post-3c",
+          "label": "في البلعوم",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ البلعوم ممر مشترك ينقل الهواء إلى الحنجرة والغذاء إلى المريء."
+        }
+      ]
+    },
+    {
+      "id": "post-4",
+      "outcomeCode": "LO-4",
+      "prompt": "4. في نموذج القارورة والبالونين، ماذا يمثّل دفع الغشاء المطاطي إلى الأعلى؟",
+      "options": [
+        {
+          "id": "post-4a",
+          "label": "عملية الشهيق وانتفاخ البالونين",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ انتفاخ البالونين (الشهيق) يحدث عند سحب الغشاء المطاطي إلى الأسفل كما يهبط الحجاب الحاجز."
+        },
+        {
+          "id": "post-4b",
+          "label": "عملية الزفير وانكماش البالونين",
+          "isCorrect": true,
+          "explanation": "ممتاز! دفع الغشاء المطاطي لأعلى يماثل ارتفاع الحجاب الحاجز أثناء الزفير فيضيق الصدر وينكمش البالونان."
+        },
+        {
+          "id": "post-4c",
+          "label": "دخول الطعام إلى المريء",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ هذا النموذج يمثل آلية التنفس (الشهيق والزفير) لا عملية الهضم."
+        }
+      ]
+    },
+    {
+      "id": "post-5",
+      "outcomeCode": "LO-5",
+      "prompt": "5. أيّ عبارة تلخّص حقيقة تنفس الحيوانات بدقة؟",
+      "options": [
+        {
+          "id": "post-5a",
+          "label": "تتشابه أجهزة التنفس عند جميع الحيوانات تماماً",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ تتكيّف أجهزة التنفس حسب بيئة الكائن الحي (رئات لليابسة وخياشيم للماء)."
+        },
+        {
+          "id": "post-5b",
+          "label": "تختلف الأجهزة التنفسية عند بعض الحيوانات تبعاً لبيئتها",
+          "isCorrect": true,
+          "explanation": "إجابة رائعة! تتنفس الطيور والثدييات بالرئتين، والأسماك بالخياشيم، والضفدع البالغ بالرئتين والجلد الرطب."
+        },
+        {
+          "id": "post-5c",
+          "label": "الإنسان وحده يحتاج إلى عملية التنفس",
+          "isCorrect": false,
+          "explanation": "غير صحيح؛ جميع الكائنات الحية تقوم بعملية التنفس لإنتاج الطاقة."
+        }
+      ]
+    }
+  ],
+  "writingRubric": [
+    {
+      "id": "rub-accuracy",
+      "title": "1. الدقة العلمية ووظائف الأعضاء",
+      "outcomeCode": "LO-3",
+      "levels": [
+        {
+          "score": 4,
+          "label": "متميز (4)",
+          "descriptor": "يذكر وظيفة كل عضو (الأنف، البلعوم، الحنجرة، القصبة، الرئتين) بدقة علمية كاملة."
+        },
+        {
+          "score": 3,
+          "label": "جيد جداً (3)",
+          "descriptor": "يذكر معظم الوظائف بدقة مع خطأ بسيط واحد لا يغيّر المعنى."
+        },
+        {
+          "score": 2,
+          "label": "مقبول (2)",
+          "descriptor": "يذكر وظيفتين أو ثلاثاً فقط مع بعض الخلط بين الأدوار."
+        },
+        {
+          "score": 1,
+          "label": "يحتاج دعماً (1)",
+          "descriptor": "المعلومات العلمية ناقصة أو غير دقيقة ويحتاج مراجعة المسار."
+        }
+      ]
+    },
+    {
+      "id": "rub-sequence",
+      "title": "2. التسلسل المنطقي لرحلة الهواء",
+      "outcomeCode": "LO-2",
+      "levels": [
+        {
+          "score": 4,
+          "label": "متميز (4)",
+          "descriptor": "يتتبّع المسار بالترتيب الصحيح من الشهيق حتى الزفير بانتقالات واضحة."
+        },
+        {
+          "score": 3,
+          "label": "جيد جداً (3)",
+          "descriptor": "الترتيب صحيح مع إغفال محطة فرعية واحدة."
+        },
+        {
+          "score": 2,
+          "label": "مقبول (2)",
+          "descriptor": "يرتّب بعض الأعضاء ويقع في تبديل موضعي واحد أو أكثر."
+        },
+        {
+          "score": 1,
+          "label": "يحتاج دعماً (1)",
+          "descriptor": "الأفكار مبعثرة دون تسلسل زمني واضح لرحلة الهواء."
+        }
+      ]
+    },
+    {
+      "id": "rub-terms",
+      "title": "3. توظيف المصطلحات العلمية",
+      "outcomeCode": "LO-4",
+      "levels": [
+        {
+          "score": 4,
+          "label": "متميز (4)",
+          "descriptor": "يوظّف 5 مصطلحات أو أكثر (مثل: شعيرات، غشاء مخاطي، شهيق، زفير، حجاب حاجز، تبادل الغازات)."
+        },
+        {
+          "score": 3,
+          "label": "جيد جداً (3)",
+          "descriptor": "يوظّف 3–4 مصطلحات علمية في سياق صحيح."
+        },
+        {
+          "score": 2,
+          "label": "مقبول (2)",
+          "descriptor": "يوظّف مصطلحاً أو مصطلحين فقط."
+        },
+        {
+          "score": 1,
+          "label": "يحتاج دعماً (1)",
+          "descriptor": "يعتمد على لغة عامية أو يغيب توظيف المصطلحات العلمية."
+        }
+      ]
+    },
+    {
+      "id": "rub-language",
+      "title": "4. سلامة اللغة والتعبير القصصي",
+      "outcomeCode": "LO-5",
+      "levels": [
+        {
+          "score": 4,
+          "label": "متميز (4)",
+          "descriptor": "جمل مترابطة وسليمة إملائياً ونحوياً بأسلوب قصصي مشوّق وعلامات ترقيم دقيقة."
+        },
+        {
+          "score": 3,
+          "label": "جيد جداً (3)",
+          "descriptor": "صياغة واضحة مع أخطاء إملائية بسيطة (1–2)."
+        },
+        {
+          "score": 2,
+          "label": "مقبول (2)",
+          "descriptor": "الفكرة مفهومة لكن توجد عدة أخطاء إملائية أو ضعف في الربط."
+        },
+        {
+          "score": 1,
+          "label": "يحتاج دعماً (1)",
+          "descriptor": "يحتاج مساعدة المعلم في صياغة الجمل الأساسية."
+        }
+      ]
+    }
+  ],
+  "conciseTeacherGuide": {
+    "totalMinutes": 200,
+    "resourceIntegration": "تبدأ الحصة التمهيدية بالقصة التفاعلية 3D لتهيئة الطلبة وبناء المعنى، ثم يُوظَّف الفيديو التفاعلي 5R بترجمته العربية ونقاط الفحص لتثبيت تسلسل الأعضاء (مع بديل نصي ونسخة خفيفة للطباعة لمن لديهم اتصال ضعيف)، تليها ورقة العمل المفتوحة بمجسم 3D وبديل 2D ومهمة كتابية، وتُختتم الوحدة باللعبة التفاعلية 3D ذات التغذية التكيفية للتقويم الختامي الممتع.",
+    "assessmentStrategy": "تقويم تشخيصي (اختبار قبلي: 5 أسئلة)، وتقويم تكويني أثناء الأنشطة (نقاط فحص الفيديو + أسئلة القصة + تصحيح ورقة العمل التفسيري: 22 درجة موضوعية + 16 درجة لسلّم التقدير الكتابي = 38 درجة)، وتقويم ختامي (اللعبة 3D والاختبار الختامي ومقارنة مقدار التحسّن).",
+    "activityTimings": [
+      {
+        "activity": "1. التهيئة + الاختبار القبلي + القصة التفاعلية 3D",
+        "minutes": 40,
+        "classroomStep": "نشاط تنفّس قصير، ثم اختبار قبلي سريع، وقراءة فصول القصة الستة مع نقاش سؤال كل فصل.",
+        "assessment": "نتيجة الاختبار القبلي + ملاحظة مشاركة الطلبة في أسئلة القصة."
+      },
+      {
+        "activity": "2. الفيديو التفاعلي 5R + الوضع النصي البديل",
+        "minutes": 40,
+        "classroomStep": "مشاهدة الفيديو مع الترجمة العربية والتوقف عند نقاط الفحص، ومراجعة النص الكامل للطلبة ذوي الاتصال الضعيف.",
+        "assessment": "إجابات نقاط الفحص + سؤال «نفكّر معاً» (الأنف مقابل الفم)."
+      },
+      {
+        "activity": "3. ورقة العمل (تسمية، مطابقة، نموذج القارورة، مقارنة)",
+        "minutes": 40,
+        "classroomStep": "حل نشاط التسمية، وتشغيل نموذج القارورة والبالونين 3D أو البديل 2D/النصي، ثم مقارنة الشهيق والزفير.",
+        "assessment": "تصحيح ذاتي وتغذية راجعة تفسيرية (18 درجة للأجزاء والمقارنة)."
+      },
+      {
+        "activity": "4. تنفّس الحيوانات + المهمة الكتابية وسلّم التقدير",
+        "minutes": 40,
+        "classroomStep": "مقارنة أعضاء التنفس لدى الماعز والطائر والسمكة والضفدع، وعرض سلّم التقدير ثم كتابة فقرة «رحلة نَسَمة».",
+        "assessment": "نشاط الحيوانات (4 درجات) + سلّم التقدير التحليلي للمهمة الكتابية (16 درجة)."
+      },
+      {
+        "activity": "5. اللعبة 3D + الاختبار الختامي + الإثراء والعلاج",
+        "minutes": 40,
+        "classroomStep": "إتمام مراحل اللعبة الخمس (أو الوضع النصي)، ثم الاختبار الختامي وتوزيع الأنشطة العلاجية أو الإثرائية.",
+        "assessment": "درجة اللعبة التكيفية + مقارنة القبلي بالختامي."
+      }
+    ]
+  },
+  "teacherGuidePeriods": [
+    {
+      "periodNumber": 1,
+      "title": "الحصة 1: التهيئة والاختبار القبلي والقصة التفاعلية 3D",
+      "durationMin": 40,
+      "resourceUsed": "الاختبار القبلي + 1. القصة التفاعلية 3D",
+      "objectives": "تشخيص المعرفة السابقة، وتعرّف الجهاز التنفسي ومقدمة رحلة الهواء.",
+      "facilitationSteps": [
+        "تنفيذ نشاط «الرياضة صحة ونشاط» (5 د) بمراقبة حركة الصدر عند أخذ نفس عميق.",
+        "تطبيق الاختبار القبلي السريع (5 د) من مركز الدليل والتقويم لرصد الأخطاء الشائعة.",
+        "قراءة فصول القصة التفاعلية 3D بشكل جماعي أو ثنائي مع مناقشة سؤال كل فصل (25 د).",
+        "تلخيص المسار المبدئي على السبورة (5 د)."
+      ],
+      "formativeCheck": "يميز الطالب فرق امتلاء الصدر (الشهيق) وهبوطه (الزفير)."
+    },
+    {
+      "periodNumber": 2,
+      "title": "الحصة 2: الفيديو التفاعلي 5R واستكشاف الأعضاء",
+      "durationMin": 40,
+      "resourceUsed": "2. الفيديو التفاعلي 5R + 3. الوضع النصي البديل",
+      "objectives": "تتبّع رحلة الهواء وربط التشبيهات البسيطة بالمصطلحات العلمية.",
+      "facilitationSteps": [
+        "تشغيل الفيديو التفاعلي مع تفعيل الترجمة العربية والتوقف التلقائي عند نقاط الفحص (20 د).",
+        "مراجعة النص الكامل وتفعيل الوضع النصي للطلبة ذوي الاحتياجات أو ضعف الاتصال (10 د).",
+        "مناقشة سؤال «نفكّر معاً»: لماذا الأنف أفضل من الفم للتنفس؟ (10 د)."
+      ],
+      "formativeCheck": "تسمية وظيفة كل من الأنف، البلعوم، الحنجرة، القصبة الهوائية، الرئتين."
+    },
+    {
+      "periodNumber": 3,
+      "title": "الحصة 3: ورقة العمل المفتوحة ونموذج القارورة والبالونين",
+      "durationMin": 40,
+      "resourceUsed": "4. ورقة العمل المفتوحة 5R (مجسم 3D + البديل 2D)",
+      "objectives": "استنتاج آلية الشهيق والزفير عملياً ومقارنة التغيرات التشريحية.",
+      "facilitationSteps": [
+        "حل نشاط تسمية الأجزاء ومطابقة الوظائف في ورقة العمل (15 د).",
+        "تشغيل نموذج القارورة والبالونين (ثلاثي الأبعاد أو ثنائي الأبعاد عند ضعف الإنترنت) وربطه بتجربة صفية (15 د).",
+        "إكمال جدول المقارنة بين الشهيق والزفير (10 د)."
+      ],
+      "formativeCheck": "ربط سحب الغشاء المطاطي لأسفل بهبوط الحجاب الحاجز واتساع القفص الصدري."
+    },
+    {
+      "periodNumber": 4,
+      "title": "الحصة 4: تنفس الحيوانات والمهمة الكتابية وسلّم التقدير",
+      "durationMin": 40,
+      "resourceUsed": "4. ورقة العمل (نشاط 4 و5) + سلم التقدير",
+      "objectives": "استنتاج اختلاف الأجهزة التنفسية عند بعض الحيوانات وتلخيص الرحلة كتابياً.",
+      "facilitationSteps": [
+        "مقارنة صور الماعز، الطائر، السمكة، والضفدع ومناقشة عضو التنفس لكل منها (12 د).",
+        "عرض سلّم التقدير التحليلي (16 درجة) أمام الطلبة قبل البدء بالكتابة (5 د).",
+        "كتابة فقرة «رحلة نَسَمة الهواء» وتقييم ذاتي أو أقران وفق سلّم التقدير (23 د)."
+      ],
+      "formativeCheck": "تحقيق 12/16 فأكثر على سلّم التقدير في المهمة الكتابية."
+    },
+    {
+      "periodNumber": 5,
+      "title": "الحصة 5: اللعبة ثلاثية الأبعاد والاختبار الختامي والإثراء/العلاج",
+      "durationMin": 40,
+      "resourceUsed": "5. اللعبة 3D + الاختبار الختامي",
+      "objectives": "التقويم الختامي وتصحيح المفاهيم البديلة بالتغذية الراجعة التكيفية.",
+      "facilitationSteps": [
+        "لعب مراحل اللعبة 3D (أو الوضع النصي) مع رصد الأسئلة التي تطلبت محاولة تكيفية بديلة (20 د).",
+        "تنفيذ الاختبار الختامي ومقارنة العلامة مع الاختبار القبلي لكل طالب (10 د).",
+        "توجيه الطلبة إلى الأنشطة العلاجية أو الإثرائية وفق نتائجهم (10 د)."
+      ],
+      "formativeCheck": "تحسّن ملموس بين القبلي والختامي وإتقان المراحل الخمس."
+    }
+  ],
+  "remedialActivities": [
+    {
+      "title": "بطاقات الترتيب اللوني للمسار (للطلبة الأقل من 60%)",
+      "detail": "طباعة أسماء الأعضاء الخمسة على بطاقات ملوّنة وتكليف الطالب بترتيبها على خط أرضي أو في «البديل ثنائي الأبعاد» مع نطق وظيفة كل عضو بصوت عالٍ."
+    },
+    {
+      "title": "ثنائي الأقران ومراجعة «لماذا أخطأت؟»",
+      "detail": "إعادة السؤال التكيفي في الوضع النصي مع زميل يشرح سبب الخطأ باستخدام تشبيهات الفيديو (الفلتر، الممر المشترك، الحلقات الداعمة)."
+    },
+    {
+      "title": "مقارنة سريعة بالحركة الجسدية",
+      "detail": "وضع اليدين على الأضلاع وأخذ شهيق عميق ثم زفير بطيء لتثبيت مفهوم الاتساع/الضيق وهبوط/ارتفاع الحجاب الحاجز حسّياً."
+    }
+  ],
+  "enrichmentActivities": [
+    {
+      "title": "الباحث الصغير: كيف يتنفس الضفدع الصغير والبالغ؟",
+      "detail": "بحث قصير ومقارنة بين الشرغوف (الخياشيم) والضفدع البالغ (الرئتان والجلد الرطب) مع عرض شريحة واحدة للصف."
+    },
+    {
+      "title": "حملة «هواؤنا نقيّ»",
+      "detail": "تصميم ملصق توعوي يربط بين تجنّب التدخين والغبار والرياضة اليومية وسلامة الرئتين، مستفيداً من لوحة العادات الصحية."
+    },
+    {
+      "title": "تحدي التنقيح (5R Remix)",
+      "detail": "تخصيص نسخة JSON جديدة من القصة أو اللعبة بلغة مبسّطة للصف الثالث أو بإضافة سؤال إبداعي عن أثر الجري على معدل التنفس."
+    }
+  ],
+  "accessibilityChecklist": [
+    {
+      "id": "a11y-1",
+      "group": "keyboard",
+      "groupLabel": "لوحة المفاتيح",
+      "testInstruction": "اضغط زر Tab من أعلى الصفحة وتأكد من ظهور رابط «تخطَّ إلى المحتوى الرئيسي» وتركيز مرئي واضح على جميع الأزرار.",
+      "expectedResult": "يمكن الوصول لكل زر ورابط وتبديل مورد دون استخدام الفأرة."
+    },
+    {
+      "id": "a11y-2",
+      "group": "keyboard",
+      "groupLabel": "لوحة المفاتيح",
+      "testInstruction": "استخدم مفاتيح 1/2/3 لاختيار إجابة داخل نافذة السؤال، وEnter للمتابعة، وEsc لإغلاق النوافذ المنبثقة.",
+      "expectedResult": "تُنفَّذ جميع الاختيارات وتُغلق النوافذ الحوارية بلوحة المفاتيح بسلاسة."
+    },
+    {
+      "id": "a11y-3",
+      "group": "keyboard",
+      "groupLabel": "لوحة المفاتيح",
+      "testInstruction": "جرّب البديل التفاعلي ثنائي الأبعاد (SVG) داخل ورقة العمل باستخدام Tab وEnter لاختيار كل عضو.",
+      "expectedResult": "تظهر وظيفة كل عضو وتُعلن لحالة الشاشة دون الحاجة للسحب داخل WebGL."
+    },
+    {
+      "id": "a11y-4",
+      "group": "screen_reader",
+      "groupLabel": "قارئ الشاشة (NVDA / VoiceOver)",
+      "testInstruction": "افتح نافذة السؤال أو الوضع النصي باستخدام NVDA أو VoiceOver وتحقق من قراءة role=dialog والعنوان والتغذية الراجعة التكيفية.",
+      "expectedResult": "تُقرأ الخيارات المرقّمة والرسائل التصحيحية تلقائياً عبر aria-live='polite'."
+    },
+    {
+      "id": "a11y-5",
+      "group": "screen_reader",
+      "groupLabel": "قارئ الشاشة (NVDA / VoiceOver)",
+      "testInstruction": "تحقق من تشغيل الفيديو التفاعلي مع الترجمة العربية (VTT/SRT) والنص الكامل القابل للبحث.",
+      "expectedResult": "المحتوى المرئي والصوتي متاح نصياً بالكامل للطلبة ضعاف السمع أو البصر."
+    },
+    {
+      "id": "a11y-6",
+      "group": "visual_offline",
+      "groupLabel": "الأداء دون اتصال والوضوح البصري",
+      "testInstruction": "افصل الإنترنت أو شغّل البديل 2D داخل ورقة العمل وتأكد من استمرار الأنشطة والصور المدمجة.",
+      "expectedResult": "يعمل البديل 2D والوضع النصي والملفات المصدرية دون WebGL أو اتصال بالإنترنت."
+    }
+  ],
+  "documentedA11yTestSuite": [
+    {
+      "id": "A11Y-T01",
+      "wcagCriterion": "الخصوصية والعمل دون إنترنت",
+      "area": "zero_cdn_offline",
+      "areaLabel": "العمل دون اتصال وصفر CDN",
+      "testCase": "انعدام أي طلب شبكة خارجي (Zero External Requests)",
+      "procedure": "فصل الإنترنت وفتح DevTools → Network ثم تحميل index.html والتنقل بين الموارد الستة.",
+      "expectedOutcome": "0 طلبات إلى fonts.googleapis.com أو cdn.tailwindcss.com أو cdn.jsdelivr.net، مع عمل CSS وThree.js والصور والفيديو محلياً.",
+      "automatedResult": "passed",
+      "automatedEvidence": "فحص نصي آلي يؤكد خلو جميع ملفات HTML المصدَّرة من روابط CDN، وتضمين oer-offline.css وvendor/three محلياً.",
+      "manualTools": "Chrome DevTools (Offline mode) / Firefox Network",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T02",
+      "wcagCriterion": "WCAG 2.2 — 2.4.1",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "رابط تخطي المحتوى الرئيسي (Skip Link)",
+      "procedure": "الضغط على زر Tab فور فتح الصفحة أو البوابة الموحّدة.",
+      "expectedOutcome": "يظهر رابط «تخطَّ إلى المحتوى الرئيسي» في أعلى اليمين وبضغطة Enter ينتقل التركيز إلى <main>.",
+      "automatedResult": "passed",
+      "automatedEvidence": "وجود صنف .skip-link ورابط #main-content في البوابة والتطبيق الأساسي.",
+      "manualTools": "Keyboard Only (Chrome / Edge / Firefox)",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T03",
+      "wcagCriterion": "WCAG 2.2 — 2.1.1 & 2.4.7",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "التنقل الكامل ومؤشر التركيز المرئي (:focus-visible)",
+      "procedure": "التنقل عبر Tab وShift+Tab بين جميع التبويبات والأزرار وحقول الاختيار دون استخدام الفأرة.",
+      "expectedOutcome": "يظهر إطار تركيز أزرق واضح (3px solid #0284c7) حول كل عنصر تفاعلي بترتيب RTL منطقي.",
+      "automatedResult": "passed",
+      "automatedEvidence": "تعريف قاعدة :focus-visible العالمية داخل oer-offline.css وعدم استخدام outline:none بلا بديل.",
+      "manualTools": "Keyboard Only (Desktop + LMS iframe)",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T04",
+      "wcagCriterion": "WCAG 2.2 — 2.1.2 & 4.1.2",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "النوافذ الحوارية (role=dialog) ومفتاح Esc واختصارات 1/2/3",
+      "procedure": "فتح نافذة السؤال أو مركز الحوكمة، استخدام 1/2/3 للاختيار وEnter للمتابعة ثم Esc للإغلاق.",
+      "expectedOutcome": "عدم حدوث مصيدة لوحة مفاتيح (Keyboard Trap)، وإغلاق جميع النوافذ عبر مفتاح Esc.",
+      "automatedResult": "passed",
+      "automatedEvidence": "مستمعات keydown لمفتاح Escape وrole=\"dialog\" وaria-modal=\"true\" في النوافذ التفاعلية.",
+      "manualTools": "NVDA + Chrome / VoiceOver + Safari",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T05",
+      "wcagCriterion": "WCAG 2.2 — 2.1.1 & 4.1.2",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "استكشاف البديل ثنائي الأبعاد (2D SVG) دون WebGL",
+      "procedure": "الانتقال بـ Tab إلى أعضاء الجهاز التنفسي في نموذج SVG وضغط Enter أو Space وتجربة زري الشهيق والزفير.",
+      "expectedOutcome": "يُحدَّث شرح العضو وحالة التنفس فوراً ويُعلن لقارئ الشاشة عبر aria-live=\"polite\".",
+      "automatedResult": "passed",
+      "automatedEvidence": "وجود tabindex وrole=\"button\" وonKeyDown (Enter/Space) وaria-live=\"polite\" في Worksheet3DViewer وورقة العمل المستقلة.",
+      "manualTools": "Keyboard Only + NVDA / VoiceOver",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T06",
+      "wcagCriterion": "WCAG 2.2 — 4.1.3",
+      "area": "screen_reader",
+      "areaLabel": "قارئ الشاشة",
+      "testCase": "إعلان التغذية الراجعة التكيفية ونتائج التقويم (aria-live)",
+      "procedure": "اختيار إجابة خاطئة ثم صحيحة في الوضع النصي أو الاختبار القبلي/الختامي مع تشغيل قارئ الشاشة.",
+      "expectedOutcome": "يقرأ قارئ الشاشة التغذية الراجعة التفسيرية تلقائياً دون الحاجة لتحريك المؤشر.",
+      "automatedResult": "passed",
+      "automatedEvidence": "وسم role=\"status\" وaria-live=\"polite\" على مناطق الرسائل التصحيحية والنتائج.",
+      "manualTools": "NVDA (Windows) / VoiceOver (macOS & iOS)",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T07",
+      "wcagCriterion": "WCAG 2.2 — 3.1.1 & 4.1.2",
+      "area": "screen_reader",
+      "areaLabel": "قارئ الشاشة",
+      "testCase": "إعلان اللغة واتجاه القراءة (lang=ar dir=rtl) وبنية العناوين",
+      "procedure": "فحص قراءة النطق العربي وتنقل قارئ الشاشة بين العناوين (H) والمعالم (<header>, <nav>, <main>).",
+      "expectedOutcome": "يستخدم قارئ الشاشة النطق العربي السليم ويتنقل بين المعالم الرئيسية والتبويبات (role=tablist/tab).",
+      "automatedResult": "passed",
+      "automatedEvidence": "جميع ملفات HTML المصدَّرة تحتوي lang=\"ar\" dir=\"rtl\" و<title> ومعلم <main>.",
+      "manualTools": "NVDA + Firefox / VoiceOver + Safari",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T08",
+      "wcagCriterion": "WCAG 2.2 — 1.1.1 & 1.2.2",
+      "area": "media_alt",
+      "areaLabel": "الوسائط والنص البديل",
+      "testCase": "النص البديل للصور (alt) وترجمة الفيديو العربية (VTT/SRT) والنص الكامل",
+      "procedure": "تشغيل الفيديو مع إيقاف الصوت والتحقق من ظهور الترجمة، ومراجعة النص البديل لجميع صور القصة والورقة.",
+      "expectedOutcome": "كل صورة تعليمية لها alt وصفي عربي، والفيديو مزوّد بترجمة WebVTT/SRT ونص كامل قابل للبحث.",
+      "automatedResult": "passed",
+      "automatedEvidence": "تم التحقق من توليد subtitles-ar.vtt وsubtitles-ar.srt ووجود سمة alt لجميع الصور المضمَّنة.",
+      "manualTools": "NVDA / VoiceOver + Visual Caption Check",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T09",
+      "wcagCriterion": "WCAG 2.2 — 2.3.3 & 1.4.4",
+      "area": "visual_print",
+      "areaLabel": "تقليل الحركة والطباعة",
+      "testCase": "احترام تقليل الحركة (prefers-reduced-motion) وجودة الطباعة (A4)",
+      "procedure": "تفعيل تقليل الحركة من إعدادات النظام وتجربة تكبير المتصفح 200% وطباعة ورقة العمل والدليل (Ctrl+P).",
+      "expectedOutcome": "تتوقف الحركات الانتقالية المزعجة، ويبقى النص مقروءاً دون قصّ، وتختفي أزرار .no-print عند الطباعة.",
+      "automatedResult": "passed",
+      "automatedEvidence": "تضمين @media (prefers-reduced-motion: reduce) و@media print داخل oer-offline.css.",
+      "manualTools": "System Settings + Browser Print Preview",
+      "manualStatus": "pending-human-signoff"
+    }
+  ],
+  "compatibilityPerfMatrix": [
+    {
+      "id": "CMP-01",
+      "browser": "Chrome",
+      "device": "حاسوب مكتبي",
+      "viewport": "1366×768 / 1920×1080",
+      "automatedCheck": "فحص بناء Vite وسلامة جافاسكربت (vm.Script) وصفر CDN ناجح.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "فتح فوري < 1.5 ثانية (محلياً) · 0 أخطاء Console",
+      "notes": "اختبر القصة والفيديو وورقة العمل واللعبة 3D والتبديل للبديل 2D ومؤشر التقدّم."
+    },
+    {
+      "id": "CMP-02",
+      "browser": "Chrome",
+      "device": "لوحي (Tablet)",
+      "viewport": "768×1024",
+      "automatedCheck": "تجاوب Tailwind CSS v4 (md/lg grid) وميتا viewport مفعّلة.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "التحكم باللمس واضح · عدم قصّ الأشرطة أو الجداول",
+      "notes": "تحقّق من أزرار اللمس في اللعبة 3D وسهولة تمرير الجداول أفقياً."
+    },
+    {
+      "id": "CMP-03",
+      "browser": "Chrome",
+      "device": "هاتف (Mobile)",
+      "viewport": "390×844",
+      "automatedCheck": "وجود overflow-x-auto على الجداول وflex-wrap على شريط التبويبات.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "قراءة مريحة دون تكبير قسري · النسخة الخفيفة للطباعة متاحة",
+      "notes": "يُوصى باختبار تبويب 7 (النسخة الخفيفة) على الأجهزة ذات الذاكرة المحدودة."
+    },
+    {
+      "id": "CMP-04",
+      "browser": "Firefox",
+      "device": "حاسوب مكتبي",
+      "viewport": "1366×768 / 1920×1080",
+      "automatedCheck": "معايير ES Modules وBlob URL متوافقة نظرياً مع Firefox الحديث.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "فتح فوري < 2 ثانية · عمل importmap وiframe srcdoc دون أخطاء",
+      "notes": "اختبر تحميل الفيديو المضمّن Base64 وتشغيل الترجمة العربية VTT مع NVDA."
+    },
+    {
+      "id": "CMP-05",
+      "browser": "Firefox",
+      "device": "لوحي (Tablet)",
+      "viewport": "768×1024",
+      "automatedCheck": "استخدام خصائص CSS قياسية بدون اعتماد على محرك WebKit فقط.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "سلاسة التمرير والتنقل بين التبويبات السبعة",
+      "notes": "تحقّق من تباين حلقات التركيز (:focus-visible) وحفظ التقدّم في localStorage."
+    },
+    {
+      "id": "CMP-06",
+      "browser": "Firefox",
+      "device": "هاتف (Mobile)",
+      "viewport": "390×844",
+      "automatedCheck": "خلو الملفات من روابط خارجية أو خطوط Google Fonts.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "سرعة استجابة جيّدة في الوضع النصي والبديل 2D SVG",
+      "notes": "افتح النسخة الخفيفة أو الوضع النصي للتأكّد من سرعة التفاعل على اتصال ضعيف."
+    },
+    {
+      "id": "CMP-07",
+      "browser": "Edge",
+      "device": "حاسوب مكتبي",
+      "viewport": "1366×768 / 1920×1080",
+      "automatedCheck": "حزمة HTML5/ESM قياسية وصفر أخطاء TypeScript/ESLint.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "فتح فوري < 1.5 ثانية · 0 أخطاء Console · طباعة A4 سليمة",
+      "notes": "اختبر معاينة الطباعة (Ctrl+P) لورقة العمل والنسخة الخفيفة ودليل المعلم."
+    },
+    {
+      "id": "CMP-08",
+      "browser": "Edge",
+      "device": "لوحي (Tablet)",
+      "viewport": "768×1024",
+      "automatedCheck": "أحجام أزرار لمس مناسبة (padding >= 8px) وRTL مضبوط.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "تشغيل سلس للمجسم 3D والبديل 2D",
+      "notes": "اختبر التنقل بين الشهيق والزفير بلوحة المفاتيح وباللمس."
+    },
+    {
+      "id": "CMP-09",
+      "browser": "Edge",
+      "device": "هاتف (Mobile)",
+      "viewport": "390×844",
+      "automatedCheck": "وسم lang=\"ar\" dir=\"rtl\" مفعّل وميتا responsive جاهزة.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "عدم حدوث تمرير أفقي غير مرغوب للصفحة الرئيسية",
+      "notes": "تحقّق من عرض تنبيه الخصوصية وشريط تقدّم الطالب بوضوح."
+    }
+  ],
+  "privacyPolicy": [
+    {
+      "title": "1. عدم جمع بيانات شخصية",
+      "body": "لا يتطلب هذا المورد إنشاء حساب أو تسجيل دخول، ولا يجمع أسماء الطلبة أو أرقامهم أو بريدهم الإلكتروني أو مواقعهم الجغرافية."
+    },
+    {
+      "title": "2. التخزين المحلي فقط (localStorage)",
+      "body": "تُحفظ تعديلات المعلم (التنقيح والمزج)، ونتائج الاختبار القبلي/الختامي، وقائمة فحص الإتاحة محلياً داخل متصفح المستخدم فقط، ويمكن مسحها في أي وقت بزر الاستعادة أو عبر مسح بيانات المتصفح."
+    },
+    {
+      "title": "3. التواصل مع المنصة التعليمية (LMS)",
+      "body": "عند تضمين المورد داخل منصة تعليمية عبر iframe، يُرسل رقم العلامة والحد الأقصى فقط بشكل مجهول الهوية عبر window.parent.postMessage({ type: 'score', score, max }, '*') دون أي بيانات شخصية."
+    },
+    {
+      "title": "4. عدم وجود ملفات تتبع أو CDN خارجية",
+      "body": "لا يستخدم المورد أي ملفات تعريف ارتباط إعلانية أو أدوات تحليلات أو شبكات CDN خارجية. جميع التنسيقات (Tailwind CSS v4) ومكتبة Three.js والصور والملفات مضمَّنة محلياً داخل الحزمة وتستخدم خطوط النظام المحلية، فلا ترسل أي طلبات شبكة إلى أطراف ثالثة (صفر اتصالات خارجية)."
+    }
+  ],
+  "bilingualGlossary": [
+    {
+      "ar": "الجهاز التنفسي",
+      "en": "Respiratory System",
+      "definitionAr": "الجهاز المسؤول عن تزويد الجسم بالأكسجين وتخليصه من الفضلات الغازية.",
+      "definitionEn": "The organ system responsible for taking in oxygen and removing carbon dioxide."
+    },
+    {
+      "ar": "الأنف والشعيرات والغشاء المخاطي",
+      "en": "Nose, Cilia & Mucous Membrane",
+      "definitionAr": "بوابة الدخول الأولى التي تنقي الهواء من الغبار وترطبه لمنع جفاف الحلق.",
+      "definitionEn": "The primary airway entry that filters dust and moistens incoming air."
+    },
+    {
+      "ar": "البلعوم",
+      "en": "Pharynx",
+      "definitionAr": "ممر مشترك للغذاء والهواء ينظم دخول الهواء إلى الحنجرة.",
+      "definitionEn": "Shared passage for food and air leading into the larynx."
+    },
+    {
+      "ar": "الحنجرة والأوتار الصوتية",
+      "en": "Larynx & Vocal Cords",
+      "definitionAr": "تسهل مرور الهواء للقصبة الهوائية وتساعد الإنسان على النطق.",
+      "definitionEn": "Guides air to the trachea and houses vocal cords for speech."
+    },
+    {
+      "ar": "القصبة الهوائية",
+      "en": "Trachea",
+      "definitionAr": "أنبوب مدعّم بحلقات غضروفية يسهّل وصول الهواء إلى الرئتين.",
+      "definitionEn": "Cartilage-ringed windpipe carrying air down to the lungs."
+    },
+    {
+      "ar": "الرئتان وتبادل الغازات",
+      "en": "Lungs & Gas Exchange",
+      "definitionAr": "العضو الذي يتبادل الغازات بين الهواء الداخل والدم.",
+      "definitionEn": "Organs where oxygen enters the blood and carbon dioxide exits."
+    },
+    {
+      "ar": "الشهيق والزفير",
+      "en": "Inhalation & Exhalation",
+      "definitionAr": "دخول الهواء مع اتساع الصدر وهبوط الحجاب الحاجز، وخروجه بالعكس.",
+      "definitionEn": "Breathing air in (chest expands, diaphragm drops) and out (opposite)."
+    },
+    {
+      "ar": "عضلة الحجاب الحاجز",
+      "en": "Diaphragm Muscle",
+      "definitionAr": "عضلة أسفل الرئتين تهبط عند الشهيق وترتفع عند الزفير.",
+      "definitionEn": "Dome-shaped muscle below the lungs driving breathing volume changes."
+    }
+  ],
+  "githubPublishingSteps": [
+    "أنشئ مستودعاً عاماً على GitHub (مثلاً: respiratory-system-oer-5r).",
+    "فُك ضغط حزمة ZIP الكاملة وارفع جميع الملفات والمجلدات (index.html وباقي الموارد وmedia/ وsource-data-5r/ وdocs/).",
+    "أضف ملف LICENSE بنص رخصة CC BY 4.0 وملف README.md بالوصف ورقم الإصدار v2.2.0.",
+    "فعّل GitHub Pages من Settings → Pages على الفرع main للحصول على رابط دائم وآمن HTTPS.",
+    "اختيارياً لإصدار DOI مجاني ودائم: اربط المستودع بمنصة Zenodo.org واضغط Publish Release للحصول على معرّف DOI رسمي."
+  ],
+  "independentReviewTemplate": {
+    "status": "بانتظار تحكيم علمي ولغوي مستقل",
+    "scientificReviewerName": "",
+    "scientificReviewerAffiliation": "",
+    "linguisticReviewerName": "",
+    "reviewDate": "",
+    "decision": "",
+    "notes": ""
+  }
+}

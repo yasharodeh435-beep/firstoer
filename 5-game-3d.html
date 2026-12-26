@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رحلة الهواء في الجهاز التّنفّسيّ</title>
+    <meta name="author" content="الأستاذ علاء عودة" />
+    <meta name="license" content="CC BY 4.0" />
+    <meta name="description" content="«رحلة الهواء في الجهاز التّنفّسيّ» من إعداد الأستاذ علاء عودة، مرخّص بموجب رخصة المشاع الإبداعي نَسب المُصنَّف 4.0 دولي (CC BY 4.0)." />
+    <meta name="version" content="2.2.0" />
+    <link rel="stylesheet" href="./assets/css/oer-offline.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#top-hud" class="skip-link no-print">تخطَّ إلى محتوى اللعبة</a>
+    <!--
+      مصدر تعليمي مفتوح (OER — Zero CDN Offline Bundle) يحقق الحريات الخمس (5R)
+      الإسناد الأصلي: الأستاذ علاء عودة
+      الرخصة: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.ar)
+    -->
+    <div id="app" class="relative h-screen w-screen overflow-hidden bg-sky-100 select-none">
+      <div id="canvas-container" class="h-full w-full cursor-grab active:cursor-grabbing"></div>
+      <main id="text-mode-container" tabindex="-1" class="hidden h-full w-full overflow-y-auto bg-slate-50 px-4 py-8 md:px-8"></main>
+
+      <header id="top-hud" class="pointer-events-none fixed top-0 right-0 left-0 z-20 flex items-center justify-between gap-4 px-5 py-3.5">
+        <div class="pointer-events-auto rounded-xl border border-slate-200 bg-white/95 px-4 py-2 shadow-sm">
+          <h1 id="hud-title" class="font-display text-base font-black text-slate-900 md:text-lg">رحلة الهواء في الجهاز التّنفّسيّ</h1>
+          <div class="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
+            <span id="hud-stage" class="tabular-nums">المرحلة 1 من 5</span>
+            <span aria-hidden="true">·</span>
+            <span id="hud-score" class="tabular-nums text-sky-700">0 / 50 نقطة</span>
+            <span aria-hidden="true">·</span>
+            <span id="hud-orbs" class="tabular-nums text-emerald-700">كرات الهواء: 0</span>
+            <span aria-hidden="true">·</span>
+            <span class="text-slate-500">الأستاذ علاء عودة · CC BY 4.0</span>
+          </div>
+        </div>
+        <div class="pointer-events-auto flex items-center gap-2">
+          <button id="btn-switch-text" type="button" class="rbx-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-200 border-b-4 bg-white px-3.5 py-2 font-display text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50 md:text-sm">الوضع النصي البديل</button>
+        </div>
+      </header>
+
+      <div id="bottom-dock-wrap" class="pointer-events-none fixed bottom-3 left-1/2 z-20 flex w-[min(940px,95vw)] -translate-x-1/2 flex-col items-center">
+        <button id="btn-toggle-dock" type="button" class="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 rounded-t-xl border border-b-0 border-slate-200 bg-white px-3.5 py-1 font-display text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50">
+          <span id="dock-toggle-label">إخفاء شريط التحكم</span>
+        </button>
+        <div id="bottom-dock" class="pointer-events-auto w-full rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-xl">
+          <div id="touch-pad-row" class="hidden mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div class="flex items-center gap-1.5">
+              <button data-key="KeyW" type="button" class="touch-dir rbx-btn flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 border-b-4 bg-slate-100 font-display text-sm font-bold text-slate-900">↑</button>
+              <button data-key="KeyS" type="button" class="touch-dir rbx-btn flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 border-b-4 bg-slate-100 font-display text-sm font-bold text-slate-900">↓</button>
+              <button data-key="KeyD" type="button" class="touch-dir rbx-btn flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 border-b-4 bg-slate-100 font-display text-sm font-bold text-slate-900">→</button>
+              <button data-key="KeyA" type="button" class="touch-dir rbx-btn flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 border-b-4 bg-slate-100 font-display text-sm font-bold text-slate-900">←</button>
+            </div>
+            <button id="btn-touch-jump" type="button" class="rbx-btn rounded-xl border-b-4 border-emerald-700 bg-emerald-500 px-6 py-2.5 font-display text-sm font-extrabold text-white">قفز (Space)</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="dock-stage-buttons" class="flex items-center gap-1.5"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-next-stage-q" type="button" class="rbx-btn rounded-xl border-b-4 border-amber-700 bg-amber-500 px-3.5 py-2 font-display text-xs font-extrabold text-white"><span id="btn-next-stage-label">سؤال المرحلة 1</span></button>
+              <button id="btn-toggle-touch" type="button" class="rbx-btn rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-display text-xs font-bold text-slate-700">أزرار اللمس</button>
+              <button id="btn-open-story" type="button" class="rbx-btn rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-display text-xs font-bold text-slate-700">القصة</button>
+              <button id="btn-open-oer" type="button" class="rbx-btn rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 font-display text-xs font-bold text-sky-800">رخصة 5R</button>
+              <button id="btn-toggle-mute" type="button" class="rbx-btn rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-display text-xs font-bold text-slate-700">الصوت: يعمل</button>
+              <button id="btn-reset-game" type="button" class="rbx-btn rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 font-display text-xs font-bold text-slate-700">إعادة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="modal-root"></div>
+    </div>
+
+    
+    <script type="module">
+      const OER_ASSET_MODE = "local-bundle";
+      let THREE = null;
+      let RoomEnvironment = null;
+      async function loadLocalThreeModules() {
+        try {
+          if (OER_ASSET_MODE === "local-bundle") {
+            THREE = await import("three");
+            const mod = await import("three/addons/environments/RoomEnvironment.js");
+            RoomEnvironment = mod.RoomEnvironment;
+            return true;
+          }
+          const tEl = document.getElementById("oer-vendor-three-src");
+          if (!tEl) return false;
+          const threeCode = JSON.parse(tEl.textContent || '""');
+          if (!threeCode) return false;
+          const threeUrl = URL.createObjectURL(new Blob([threeCode], { type: "text/javascript" }));
+          THREE = await import(threeUrl);
+          const rEl = document.getElementById("oer-vendor-roomenv-src");
+          if (rEl) {
+            const rawEnv = JSON.parse(rEl.textContent || '""');
+            if (rawEnv) {
+              const patchedEnv = rawEnv.replace(/from\s*["']three["']/g, 'from "' + threeUrl + '"');
+              const envUrl = URL.createObjectURL(new Blob([patchedEnv], { type: "text/javascript" }));
+              const mod = await import(envUrl);
+              RoomEnvironment = mod.RoomEnvironment;
+              setTimeout(() => URL.revokeObjectURL(envUrl), 5000);
+            }
+          }
+          setTimeout(() => URL.revokeObjectURL(threeUrl), 5000);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      const HAS_THREE = await loadLocalThreeModules();
+
+      const OER_CONFIG = {"title":"رحلة الهواء في الجهاز التّنفّسيّ","openingStory":"في ملعب المدرسة نصطفّ في قاطرات لننفّذ نشاط الرّياضة صحّة ونشاط. نأخذ نَفَسًا عميقًا يملأ الصّدر، ثمّ نحبسه قليلًا، وبعدها نخرجه ببطء. في هذه اللّعبة سنتتبّع معًا رحلة الهواء داخل الجهاز التّنفّسيّ من لحظة دخوله عبر الأنف، مرورًا بأجزائه المتتابعة حتّى الرّئتين، وصولًا إلى لحظة خروجه في عمليّة الزّفير بنجاح.","stages":[{"id":1,"title":"المرحلة 1: بوابة الأنف والتنقية","shortName":"الأنف","zoneSubtitle":"ترطيب الهواء وتنقيته من الغُبار","sourceSummary":"يدخل الهواء إلى الأنف فيقوم بترطيبه وتنقيته من الغُبار من خلال الشُّعيرات الصّغيرة والغشاء المخاطي.","question":"إلى أين يدخل الهواء أولًا ليتم ترطيبه وتنقيته من الغُبار من خلال الشُّعيرات الصّغيرة والغشاء المخاطي؟","options":[{"id":"1a","label":"الأنف","isCorrect":true},{"id":"1b","label":"البلعوم","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فالبلعوم ينتقل إليه الهواء لاحقًا لينظّم دخوله إلى الحُنجرة، وهو ممر مشترك للغذاء والهواء، وليس الجزء الذي ينقي الهواء بالشعيرات الصغيرة والغشاء المخاطي.","adaptiveRetry":{"errorDiagnosis":"خلطت بين بوابة دخول الهواء الأولى (الأنف) والممرّ المشترك الذي يليه (البلعوم).","question":"بما أن البلعوم ممرّ مشترك للغذاء والهواء ويأتي بعد الدخول، فأيّ عضو يستقبل الهواء أولًا وينقّيه من الغبار بالشّعيرات الصّغيرة والغشاء المخاطي؟","options":[{"id":"1b-r1","label":"الأنف","isCorrect":true},{"id":"1b-r2","label":"البلعوم","isCorrect":false,"wrongFeedback":"البلعوم يمرّر الهواء إلى الحنجرة ولا يحتوي على شعيرات التنقية."},{"id":"1b-r3","label":"الحنجرة","isCorrect":false,"wrongFeedback":"الحنجرة تأتي بعد البلعوم وتسهّل دخول الهواء إلى القصبة الهوائية."}],"hint":"العضو المقصود موجود في الوجه ويدخل منه الهواء قبل الفم والبلعوم.","takeaway":"ممتاز! الأنف هو بوابة الدخول الأولى لتنقية الهواء وترطيبه قبل انتقاله إلى البلعوم."}},{"id":"1c","label":"الرئتان","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فالرئتان تقومان بعملية تبادل الغازات بين الهواء والدم في نهاية مسار الدخول، ولا تستقبلان الهواء أولًا لترطيبه وتنقيته من الغبار.","adaptiveRetry":{"errorDiagnosis":"اختيار الرئتين يعني القفز مباشرة إلى محطة تبادل الغازات بدل نقطة بداية دخول الهواء.","question":"الرئتان محطة تبادل الغازات داخل الصدر؛ فبأيّ عضو تبدأ رحلة الهواء من الخارج ليتم ترطيبه ومنع جفاف الحلق؟","options":[{"id":"1c-r1","label":"الأنف","isCorrect":true},{"id":"1c-r2","label":"الرئتان","isCorrect":false,"wrongFeedback":"الرئتان تتبادلان الغازات مع الدم بعد مرور الهواء عبر الأنف والحنجرة والقصبة."},{"id":"1c-r3","label":"القصبة الهوائية","isCorrect":false,"wrongFeedback":"القصبة الهوائية أنبوب داخل الجسم ينقل الهواء إلى الرئتين، وليس نقطة الدخول الأولى."}],"hint":"تذكّر فقرة «نفكّر معًا»: دخول الهواء عبر هذا العضو أفضل من الفم لوجود الشعيرات والغشاء المخاطي.","takeaway":"أحسنت! تبدأ الرحلة من الأنف الذي ينقي الهواء ويرطبه، بينما تتبادل الرئتان الغازات في النهاية."}}],"hint":"فكّر في الجزء الأول من الجهاز التنفسي الذي يحتوي على شعيرات صغيرة وغشاء مخاطي عند مدخل الهواء.","points":10,"platformColor":3718648,"accentColor":"#0284c7"},{"id":2,"title":"المرحلة 2: جسر البلعوم","shortName":"البلعوم","zoneSubtitle":"تنظيم دخول الهواء إلى الحُنجرة","sourceSummary":"ينتقل الهواء إلى البلعوم الذي ينظّم دخوله إلى الحُنجرة، وهو ممر مشترك للغذاء والهواء.","question":"بعد دخول الهواء إلى الأنف، إلى أيّ جزءٍ ينتقلُ لينظّم دخوله إلى الحُنجرة؟","options":[{"id":"2a","label":"القصبة الهوائية","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فالقصبة الهوائية تأتي بعد الحنجرة في رحلة الهواء، لا قبلها.","adaptiveRetry":{"errorDiagnosis":"حدث تبديل في ترتيب الأعضاء؛ فالقصبة الهوائية تقع بعد الحنجرة وليس قبلها.","question":"على خريطة المسار الصّحيحة: الأنف ← ( ... ) ← الحُنجرة ← القصبة الهوائيّة. ما اسم الممرّ المشترك للغذاء والهواء الذي يملأ الفراغ؟","options":[{"id":"2a-r1","label":"القصبة الهوائية","isCorrect":false,"wrongFeedback":"القصبة الهوائية تأتي في الخطوة الرابعة بعد الحنجرة."},{"id":"2a-r2","label":"البلعوم","isCorrect":true},{"id":"2a-r3","label":"الرئتان","isCorrect":false,"wrongFeedback":"الرئتان هما المحطة الخامسة بعد القصبة الهوائية."}],"hint":"يقع مباشرة بين الأنف والحنجرة ويمرّ منه الهواء والغذاء.","takeaway":"رائع! الترتيب الصحيح هو: الأنف ← البلعوم ← الحُنجرة ← القصبة الهوائية."}},{"id":"2b","label":"البلعوم","isCorrect":true},{"id":"2c","label":"عضلة الحجاب الحاجز","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فالحجاب الحاجز عضلة تظهر أسفل الرئتين في شكل أجزاء الجهاز التنفسي، وليست الممر الذي ينظم دخول الهواء إلى الحنجرة.","adaptiveRetry":{"errorDiagnosis":"الحجاب الحاجز عضلة تساعد على حركة التنفس أسفل الرئتين، وليست أنبوبًا أو ممرًا يمرّ فيه الهواء.","question":"بما أن الحجاب الحاجز عضلةٌ أسفل الرئتين ولا يمرّ الهواء عبره، فما العضو الذي يلي الأنف وينظّم دخول الهواء إلى الحُنجرة؟","options":[{"id":"2c-r1","label":"عضلة الحجاب الحاجز","isCorrect":false,"wrongFeedback":"الحجاب الحاجز يهبط ويرتفع أسفل الرئتين في الشهيق والزفير ولا ينقل الهواء للحنجرة."},{"id":"2c-r2","label":"البلعوم","isCorrect":true},{"id":"2c-r3","label":"الشعيرات الصغيرة","isCorrect":false,"wrongFeedback":"الشعيرات الصغيرة توجد داخل الأنف لتنقية الغبار فقط."}],"hint":"هو ممرّ مشترك بين الجهاز الهضمي والجهاز التنفسي يربط الأنف بالحنجرة.","takeaway":"ممتاز! البلعوم ممرّ مشترك للغذاء والهواء وينظّم دخول الهواء إلى الحُنجرة."}}],"hint":"هو الجزء الذي يسبق الحنجرة مباشرة، ويُعدّ ممرًا مشتركًا للغذاء والهواء.","points":10,"platformColor":16096779,"accentColor":"#d97706"},{"id":3,"title":"المرحلة 3: ممر القصبة الهوائية","shortName":"الحنجرة والقصبة الهوائية","zoneSubtitle":"المرور من الحنجرة عبر القصبة الهوائية إلى الرئتين","sourceSummary":"تُسهّل الحنجرةُ دخولَ الهواء إلى القصبة الهوائيّة، ثم يمرّ عبر القصبة الهوائيّة إلى الرئتين.","question":"بعد أن تُسهّل الحنجرةُ دخولَ الهواء، عبر أيّ جزءٍ يمرُّ الهواءُ ليصل إلى الرئتين؟","options":[{"id":"3a","label":"الأنف","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فالأنف هو نقطة الدخول الأولى التي ترطّب الهواء وتنقيه من الغبار قبل وصوله إلى البلعوم والحنجرة.","adaptiveRetry":{"errorDiagnosis":"الأنف هو نقطة البداية في الوجه، وقد تجاوزها الهواء بالفعل قبل وصوله إلى الحُنجرة.","question":"لقد غادر الهواء الأنف والبلعوم ووصل إلى الحُنجرة؛ فأيّ جزءٍ يلي الحُنجرةَ مباشرة ليُسهّل دخول الهواء إلى الرّئتين؟","options":[{"id":"3a-r1","label":"الأنف","isCorrect":false,"wrongFeedback":"الأنف في بداية الرحلة وليس بين الحنجرة والرئتين."},{"id":"3a-r2","label":"البلعوم","isCorrect":false,"wrongFeedback":"البلعوم يقع قبل الحنجرة وليس بعدها."},{"id":"3a-r3","label":"القصبة الهوائية","isCorrect":true}],"hint":"اسمه يرتبط مباشرة بكونه ممرًّا للهواء يوصل من الحنجرة إلى الرئتين.","takeaway":"أحسنت! بعد الحُنجرة يمرّ الهواء عبر القصبة الهوائية ليصل إلى الرئتين."}},{"id":"3b","label":"الشعيرات الصغيرة","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فالشعيرات الصغيرة توجد في الأنف وتعمل مع الغشاء المخاطي على تنقية الهواء من الغبار، وليست الممر الذي يلي الحنجرة إلى الرئتين.","adaptiveRetry":{"errorDiagnosis":"الشعيرات الصغيرة تراكيب لتنقية الغبار داخل الأنف وليست عضوًا يصل الحنجرة بالرئتين.","question":"الشُّعيرات الصّغيرة توجد داخل الأنف لتنقية الغبار؛ أمّا الأنبوب الذي يلي الحُنجرة ويسهّل دخول الهواء إلى الرّئتين فهو:","options":[{"id":"3b-r1","label":"الشعيرات الصغيرة","isCorrect":false,"wrongFeedback":"الشعيرات الصغيرة وظيفتها التنقية في الأنف لا نقل الهواء بعد الحنجرة."},{"id":"3b-r2","label":"الغشاء المخاطي","isCorrect":false,"wrongFeedback":"الغشاء المخاطي يوجد في الأنف لترطيب الهواء وتنقيته."},{"id":"3b-r3","label":"القصبة الهوائية","isCorrect":true}],"hint":"هو أحد الأعضاء الخمسة الرئيسة في الخارطة المفاهيمية بعد الحنجرة وقبل الرئتين.","takeaway":"صحيح! القصبة الهوائية هي التي تنقل الهواء من الحنجرة وتسهّل دخوله إلى الرئتين."}},{"id":"3c","label":"القصبة الهوائية","isCorrect":true}],"hint":"هو الجزء الذي يقع مباشرة بعد الحنجرة وقبل الرئتين في رحلة الهواء عبر الجهاز التنفسي.","points":10,"platformColor":1096065,"accentColor":"#059669"},{"id":4,"title":"المرحلة 4: ساحة الرئتين","shortName":"الرئتان","zoneSubtitle":"عملية تبادل الغازات بين الهواء والدّم","sourceSummary":"تقوم الرئتان بعمليّة تبادل الغازات بين الهواء والدّم؛ حيث يتم إدخال الأُكسجين إلى الدّم، وإخراج غاز ثاني أكسيد الكربون وبخار الماء.","question":"عندما يصل الهواء إلى الرئتين، ماذا يحدث خلال عملية تبادل الغازات بين الهواء والدّم؟","options":[{"id":"4a","label":"إدخال الأُكسجين إلى الدّم، وإخراج غاز ثاني أكسيد الكربون وبخار الماء","isCorrect":true},{"id":"4b","label":"إدخال غاز ثاني أكسيد الكربون إلى الدّم، وإخراج الأُكسجين وبخار الماء","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ لأن غاز ثاني أكسيد الكربون وبخار الماء يتم إخراجهما، بينما يتم إدخال الأكسجين إلى الدم.","adaptiveRetry":{"errorDiagnosis":"عكست اتجاه الغازات؛ فالجسم يستفيد من الأُكسجين ويتخلّص من ثاني أكسيد الكربون وبخار الماء.","question":"تذكّر أن الرّئتين تُدخلان إلى الدّم الغازَ الذي يحتاجه الجسم، وتُخرجان الفضلات الغازية؛ فأيّ عبارة تصف ذلك بدقّة؟","options":[{"id":"4b-r1","label":"يدخل الأُكسجين إلى الدّم، ويخرج غاز ثاني أكسيد الكربون وبخار الماء","isCorrect":true},{"id":"4b-r2","label":"يدخل ثاني أكسيد الكربون إلى الدّم، ويخرج الأُكسجين وبخار الماء","isCorrect":false,"wrongFeedback":"ثاني أكسيد الكربون يُخرج مع الزفير ولا يُدخل إلى الدم."},{"id":"4b-r3","label":"يخرج الأُكسجين وثاني أكسيد الكربون معًا دون دخول أي غاز للدم","isCorrect":false,"wrongFeedback":"عملية التبادل تعني دخول الأكسجين للدم مقابل خروج ثاني أكسيد الكربون وبخار الماء."}],"hint":"الغاز المفيد الذي يدخل الدم هو الأكسجين، وما يخرج هو ثاني أكسيد الكربون وبخار الماء.","takeaway":"رائع! في الرئتين يدخل الأكسجين إلى الدم، ويخرج ثاني أكسيد الكربون وبخار الماء."}},{"id":"4c","label":"ترطيب الهواء وتنقيته من الغُبار عبر الغشاء المخاطي","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فترطيب الهواء وتنقيته من الغبار يحدثان في الأنف في بداية الرحلة، أما الرئتان فتقومان بتبادل الغازات بين الهواء والدم.","adaptiveRetry":{"errorDiagnosis":"نسبتَ وظيفة الأنف (الترطيب والتنقية من الغبار) إلى الرئتين، بينما وظيفة الرئتين هي تبادل الغازات.","question":"التّرطيب والتّنقية من الغُبار يحدثان في الأنف؛ فما الوظيفة التي تقوم بها الرّئتان مع الدّم عند وصول الهواء إليهما؟","options":[{"id":"4c-r1","label":"إدخال الأُكسجين إلى الدّم وإخراج ثاني أكسيد الكربون وبخار الماء","isCorrect":true},{"id":"4c-r2","label":"تنقية الهواء من الغبار بواسطة الشعيرات الصغيرة","isCorrect":false,"wrongFeedback":"هذه وظيفة الأنف في أول الرحلة، لا الرئتين."},{"id":"4c-r3","label":"نقل الغذاء والهواء معًا إلى الحنجرة","isCorrect":false,"wrongFeedback":"الممرّ المشترك للغذاء والهواء هو البلعوم وليس الرئتين."}],"hint":"ابحث عن العبارة التي تتحدث عن تبادل الغازات مع الدم.","takeaway":"أحسنت! الأنف يرطب الهواء وينقيه، أما الرئتان فتتبادلان الغازات بين الهواء والدم."}}],"hint":"تذكّر أن الرئتين تُدخلان غازًا واحدًا إلى الدم، وتُخرجان غازًا آخر وبخار الماء.","points":10,"platformColor":16007006,"accentColor":"#e11d48"},{"id":5,"title":"المرحلة 5: منصة الزّفير","shortName":"عملية الزّفير","zoneSubtitle":"خروج الهواء من الجهاز التنفسي","sourceSummary":"تظهر حركة الهواء في نشاط (4) دخولًا في عمليّة الشّهيق وخروجًا في عمليّة الزّفير.","question":"ما العملية التي يخرج فيها الهواء من الجهاز التنفسي إلى الخارج؟","options":[{"id":"5a","label":"عملية الشهيق","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ ففي عملية الشهيق يدخل الهواء إلى الجهاز التنفسي كما يظهر في سهم الشكل الخاص بعملية الشهيق، لا خروجه منه.","adaptiveRetry":{"errorDiagnosis":"خلطت بين الشهيق (دخول الهواء) والزفير (خروج الهواء).","question":"في عمليّة الشّهيق يدخل الهواء عبر الأنف ويتّسع القفص الصّدريّ؛ فما اسم العمليّة المقابلة التي يخرج فيها الهواء ويضيق القفص الصّدريّ؟","options":[{"id":"5a-r1","label":"عملية الشهيق","isCorrect":false,"wrongFeedback":"الشهيق هو دخول الهواء إلى الرئتين، وليس خروجه."},{"id":"5a-r2","label":"عملية الزفير","isCorrect":true},{"id":"5a-r3","label":"عملية التنقية في الأنف","isCorrect":false,"wrongFeedback":"التنقية تحدث عند دخول الهواء إلى الأنف، وليست اسم عملية خروج الهواء."}],"hint":"وردت في جدول المقارنة في نشاط (4) باسم يبدأ بحرف الزاي.","takeaway":"ممتاز! الشهيق لإدخال الهواء، والزفير لإخراج الهواء من الجهاز التنفسي."}},{"id":"5b","label":"عملية الزفير","isCorrect":true},{"id":"5c","label":"عملية تبادل الغازات","isCorrect":false,"wrongFeedback":"إجابة غير صحيحة؛ فعملية تبادل الغازات تقوم بها الرئتان بين الهواء والدم، وليست اسم عملية خروج الهواء من الجسم.","adaptiveRetry":{"errorDiagnosis":"تبادل الغازات يحدث داخل الرئتين مع الدم، أما السؤال فيسأل عن حركة خروج الهواء إلى خارج الجسم.","question":"تتمّ عمليّة تبادل الغازات داخل الرّئتين، أمّا خروج الهواء نفسه من الجسم في نشاط (4) فيُسمّى:","options":[{"id":"5c-r1","label":"عملية تبادل الغازات","isCorrect":false,"wrongFeedback":"تبادل الغازات يحدث بين الدم والهواء داخل الرئتين."},{"id":"5c-r2","label":"عملية الزفير","isCorrect":true},{"id":"5c-r3","label":"عملية الشهيق","isCorrect":false,"wrongFeedback":"الشهيق يعني دخول الهواء إلى الداخل وليس خروجه."}],"hint":"هي العملية الثانية في جدول نشاط (4) التي يرتفع فيها الحجاب الحاجز ويخرج الهواء.","takeaway":"أحسنت! خروج الهواء إلى خارج الجسم يُسمّى عملية الزّفير."}}],"hint":"ورد اسم هذه العملية في نشاط (4) مقابلًا لعملية الشهيق، ويشير السهم في شكلها إلى خروج الهواء.","points":10,"platformColor":6514417,"accentColor":"#4f46e5"}],"maxPoints":50,"attributionLine":"«رحلة الهواء في الجهاز التّنفّسيّ» من إعداد الأستاذ علاء عودة، مرخّص بموجب رخصة المشاع الإبداعي نَسب المُصنَّف 4.0 دولي (CC BY 4.0).","licenseCode":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/deed.ar","originalAuthor":"الأستاذ علاء عودة","matchingPairs":[{"id":"m1","organ":"الأنف","functionText":"تنقية الهواء وترطيبه"},{"id":"m2","organ":"البلعوم","functionText":"ممر مشترك للغذاء والهواء"},{"id":"m3","organ":"الحنجرة","functionText":"نقل الهواء إلى القصبة الهوائيّة","needsReviewNote":"[تحتاج إلى تحقق] وردت في نشاط (3) ص٣٨ بصيغة «تُسهّل الحنجرة دخولي إلى القصبة الهوائية» وفي ص٤٢ بصيغة «نقل الهواء إلى القصبة الهوائية»."},{"id":"m4","organ":"القصبة الهوائية","functionText":"تسهل دخول الهواء إلى الرئتين","needsReviewNote":"[تحتاج إلى تحقق] وردت في نشاط (3) ص٣٨ بصيغة «أمرّ عبر القصبة الهوائية إلى الرئتين» وفي ص٣٩ وص٤٢ بصيغة «تسهل دخول الهواء إلى الرئتين»."},{"id":"m5","organ":"الرئتان","functionText":"تبادل الغازات بين الدم والهواء"}],"reviewItems":[{"id":1,"title":"تباين صياغة وظيفتي الحنجرة والقصبة الهوائية بين صفحات المصدر","detail":"في نشاط (3) ص٣٨ ورد: «تُسهّل الحنجرةُ دخولي إلى القصبة الهوائيّة» و«أمرُّ عبرَ القصبةِ الهوائيّة إلى الرئتين»، بينما ورد في الخارطة المفاهيمية ص٣٩ وبطاقات نشاط (6) ص٤٢: «إيصال/نقل الهواء إلى القصبة الهوائيّة» و«تسهل دخول الهواء إلى الرئتين». يلزم اعتماد الصياغة الرسمية عند التقييم.","sourceRef":"ص٣٨ مقابل ص٣٩ وص٤٢"},{"id":2,"title":"عدم تفصيل مسار خروج الهواء عضوًا بعضو في النص المرفق","detail":"يفصّل نشاط (3) ص٣٨ دخول الهواء من الأنف حتى الرئتين وإخراج غاز ثاني أكسيد الكربون وبخار الماء، ويذكر نشاط (1) ص٣٦ «إخراج النّفَس من الفم ببطء»، بينما يظهر سهم خروج الهواء في عملية الزفير ص٤٠ دون سرد نصي للمسار العكسي عبر كل عضو.","sourceRef":"ص٣٦، ص٣٨، ص٤٠–٤١"},{"id":3,"title":"أسئلة غير مجابة نصيًا في الكتاب","detail":"ترك المصدر جدول المقارنة ص٤١ للقفص الصدري (يتّسع/ يضيق) والحجاب الحاجز (يرتفع/ يهبط)، وربط النموذجين (أ، ب) في نشاط (4) ص٤٠، وسؤالي «ما الذي يقوم بحماية الرئتين؟» و«ما أهمية الجهاز التنفسي؟» ص٣٧ كأسئلة استنتاجية دون نص إجابة مطبوع؛ لذا لم تُفرض إجاباتها في الاختبار.","sourceRef":"ص٣٧، ص٤٠، ص٤١"},{"id":4,"title":"عناصر التصميم التفاعلي وحدود الأداء","detail":"[تحتاج إلى تحقق] القصة الافتتاحية المنسوجة للّعبة، المشتّتات في الخيارات الخاطئة، التلميحات، تقسيم النقاط (10 نقاط للمرحلة)، حدود مستويات الأداء (50 / 30–40 / 0–20)، وآلية الوضع النصي البديل هي إضافات تصميمية تعليمية لتشغيل اللعبة.","sourceRef":"تصميم اللعبة التفاعلية"}],"freedoms5R":[{"key":"Retain","arabicTitle":"1. الاحتفاظ (Retain)","description":"حق إنشاء نسخ من المورد التعليمي وامتلاكها والتحكم فيها والاحتفاظ بها دون قيود.","howEnabledHere":"تنزيل نسخة HTML كاملة مستقلة أو ملف بيانات JSON للعمل محليًا بلا قيود."},{"key":"Reuse","arabicTitle":"2. إعادة الاستخدام (Reuse)","description":"حق استخدام المورد في الصف الدراسي، أو المنزل، أو المنصات التعليمية، أو التقييم.","howEnabledHere":"متاحة للعب المباشر أو التضمين في المواقع والمنصات مع إرسال النتيجة تلقائيًا."},{"key":"Revise","arabicTitle":"3. التنقيح والتعديل (Revise)","description":"حق تعديل المحتوى أو تكييفه أو ترجمته بما يناسب احتياجات الطلبة.","howEnabledHere":"محرر مدمج لتعديل الأسئلة والخيارات والتلميحات والنقاط وتجربتها فورًا."},{"key":"Remix","arabicTitle":"4. المزج والدمج (Remix)","description":"حق دمج المورد الأصلي أو المعدّل مع موارد أخرى لإنتاج مورد تعليمي جديد.","howEnabledHere":"استيراد وتصدير حزم JSON لدمج مراحل جديدة أو تكييف اللعبة لدروس أخرى."},{"key":"Redistribute","arabicTitle":"5. إعادة التوزيع (Redistribute)","description":"حق مشاركة النسخ الأصلية أو المنقّحة أو الممزوجة مع المعلمين والطلبة بحرية.","howEnabledHere":"توليد ملف HTML جديد جاهز للمشاركة يتضمن إسناد الأستاذ علاء عودة."}]};
+      const GAME_STAGES = OER_CONFIG.stages;
+      const MAX_TOTAL_POINTS = OER_CONFIG.maxPoints;
+
+      function getAdaptiveRetry(st, wrongOpt) {
+        if (wrongOpt && wrongOpt.adaptiveRetry) return wrongOpt.adaptiveRetry;
+        const correctOpt = st.options.find((o) => o.isCorrect) || st.options[0];
+        const otherWrong = st.options.find((o) => !o.isCorrect && o.id !== wrongOpt.id) || wrongOpt;
+        return {
+          errorDiagnosis: "اختيارك «" + wrongOpt.label + "» غير مطابق لمطلوب هذه المرحلة، بينما الإجابة الصحيحة هي «" + correctOpt.label + "».",
+          question: "للتأكّد من فهمك بعد التوضيح: إذا استبعدنا «" + wrongOpt.label + "»، فأيّ خيار يعبّر بدقّة عن «" + st.zoneSubtitle + "»؟",
+          options: [
+            { id: wrongOpt.id + "-fb1", label: correctOpt.label, isCorrect: true },
+            { id: wrongOpt.id + "-fb2", label: wrongOpt.label, isCorrect: false, wrongFeedback: wrongOpt.wrongFeedback || "تم استبعاد هذا الخيار في التوضيح السابق." },
+            { id: wrongOpt.id + "-fb3", label: otherWrong.label, isCorrect: false, wrongFeedback: otherWrong.wrongFeedback || "هذا الخيار غير صحيح أيضًا لهذه المرحلة." }
+          ],
+          hint: st.hint,
+          takeaway: st.sourceSummary
+        };
+      }
+
+      function getPerformanceMessage(score) {
+        const ratio = MAX_TOTAL_POINTS > 0 ? score / MAX_TOTAL_POINTS : 0;
+        if (ratio >= 1) {
+          return {
+            levelTitle: "مستوى الإتقان الكامل (" + score + " من " + MAX_TOTAL_POINTS + ")",
+            message: "أحسنت! لقد أوضحت بنجاح مراحل دخول الهواء إلى الجهاز التنفسي عبر الأنف والبلعوم والحنجرة والقصبة الهوائية إلى الرئتين، ثم خروجه في عملية الزفير.",
+          };
+        }
+        if (ratio >= 0.6) {
+          return {
+            levelTitle: "مستوى الأداء الجيد (" + score + " من " + MAX_TOTAL_POINTS + ")",
+            message: "عمل جيد! لقد تعرّفت على معظم مراحل رحلة الهواء في الجهاز التنفسي، ويمكنك مراجعة نشاط (3) ونشاط (4) لإتقان المرحلة التي أخطأت فيها.",
+          };
+        }
+        return {
+          levelTitle: "مستوى بحاجة إلى مراجعة (" + score + " من " + MAX_TOTAL_POINTS + ")",
+          message: "محاولة جيدة للبداية! يُنصح بالعودة إلى تتبع رحلة الهواء في نشاط (3) ومقارنة عمليتي الشهيق والزفير في نشاط (4) ثم إعادة المحاولة.",
+        };
+      }
+
+      const soundFX = {
+        ctx: null, muted: false,
+        ensure() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            this.ctx = new Ctx();
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+          return this.ctx;
+        },
+        tone(freq, start, dur, type = "sine", vol = 0.11, rampTo = null) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime + start;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (rampTo) osc.frequency.exponentialRampToValueAtTime(rampTo, now + dur);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + dur + 0.02);
+        },
+        playJump() { this.tone(240, 0, 0.15, "sine", 0.12, 520); },
+        playCollectOrb() { this.tone(660, 0, 0.07, "triangle", 0.11); this.tone(880, 0.06, 0.12, "triangle", 0.11); },
+        playCheckpoint() { [523.25, 659.25, 783.99].forEach((f, i) => this.tone(f, i * 0.07, 0.2, "triangle", 0.1)); },
+        playCorrect() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, i * 0.08, 0.25, "sine", 0.12)); },
+        playWrong() { this.tone(220, 0, 0.22, "sawtooth", 0.07, 160); },
+        playVictory() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, i * 0.1, 0.38, "triangle", 0.13)); },
+      };
+
+      function createStudTexture(baseHex, rx, ry, aniso) {
+        const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 256, 256);
+        for (let r = 0; r < 2; r++) for (let col = 0; col < 2; col++) {
+          const cx = col * 128 + 64, cy = r * 128 + 64;
+          ctx.beginPath(); ctx.arc(cx, cy, 35, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 4; ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(rx, ry); tex.anisotropy = aniso; return tex;
+      }
+
+      function createStageSignTexture(stageNum, label, accentHex, aniso) {
+        const c = document.createElement("canvas"); c.width = 512; c.height = 256;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 512, 256);
+        ctx.fillStyle = accentHex; ctx.fillRect(0, 0, 512, 44);
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Cairo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(stageNum === 0 ? "نقطة البداية" : "المرحلة " + stageNum, 256, 24);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 50px Cairo, sans-serif";
+        ctx.fillText(label, 256, 152);
+        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso; return tex;
+      }
+
+      function createAvatarFaceTexture(aniso) {
+        const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fcd34d"; ctx.fillRect(0, 0, 256, 256);
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.ellipse(88, 108, 12, 18, 0, 0, Math.PI * 2); ctx.ellipse(168, 108, 12, 18, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 10; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(128, 140, 44, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke();
+        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso; return tex;
+      }
+
+      function initWorld(container) {
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
+        container.appendChild(renderer.domElement);
+        const aniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xcfefff);
+        scene.fog = new THREE.Fog(0xcfefff, 48, 175);
+        if (RoomEnvironment) {
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+          pmrem.dispose();
+        }
+
+        const camera = new THREE.PerspectiveCamera(58, (container.clientWidth || window.innerWidth) / (container.clientHeight || window.innerHeight), 0.2, 260);
+        scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x86efac, 0.95));
+        const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.8); keyLight.position.set(28, 48, 25); scene.add(keyLight);
+
+        const platforms = [], checkpoints = [], completedSet = new Set(), triggeredSet = new Set();
+        const spawnMat = new THREE.MeshStandardMaterial({ map: createStudTexture("#22c55e", 4, 4, aniso), roughness: 0.45 });
+        const stageMats = [
+          new THREE.MeshStandardMaterial({ map: createStudTexture("#38bdf8", 3, 3, aniso), roughness: 0.38 }),
+          new THREE.MeshStandardMaterial({ map: createStudTexture("#f59e0b", 3, 3, aniso), roughness: 0.38 }),
+          new THREE.MeshStandardMaterial({ map: createStudTexture("#10b981", 3, 3, aniso), roughness: 0.38 }),
+          new THREE.MeshStandardMaterial({ map: createStudTexture("#fb7185", 4, 4, aniso), roughness: 0.38 }),
+          new THREE.MeshStandardMaterial({ map: createStudTexture("#6366f1", 4, 4, aniso), roughness: 0.38 }),
+        ];
+
+        function addBlock(x, topY, z, bw, bh, bd, mat) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), mat);
+          m.position.set(x, topY - bh / 2, z);
+          scene.add(m);
+          platforms.push({ minX: x - bw / 2, maxX: x + bw / 2, minZ: z - bd / 2, maxZ: z + bd / 2, topY });
+        }
+        addBlock(0, 0, 0, 12, 1.6, 11, spawnMat);
+        [
+          [-8.5, 0, 1.0, stageMats[0], [0, -1.2, 0.8]],
+          [-30.5, 1.0, 1.4, stageMats[1], [0.8, -0.8, 0]],
+          [-54.5, 1.4, 1.8, stageMats[2], [-0.9, 0.9, 0]],
+          [-78.5, 1.8, 2.0, stageMats[3], [0, -1.4, 1.2]],
+          [-104.5, 2.0, 2.6, stageMats[4], [0.8, -0.6, 0]],
+        ].forEach(([sz, y0, y1, mat, oxs]) => oxs.forEach((ox, i) => addBlock(ox, THREE.MathUtils.lerp(y0, y1, (i + 1) / 4), sz - i * 4, 3.6, 1.0, 2.8, mat)));
+
+        [
+          { id: 1, z: -22, y: 1.0, w: 12, d: 10 },
+          { id: 2, z: -46, y: 1.4, w: 12, d: 10 },
+          { id: 3, z: -70, y: 1.8, w: 12, d: 10 },
+          { id: 4, z: -95, y: 2.0, w: 15, d: 12 },
+          { id: 5, z: -121, y: 2.6, w: 13, d: 12 },
+        ].forEach((cfg, idx) => {
+          addBlock(0, cfg.y, cfg.z, cfg.w, 1.6, cfg.d, stageMats[idx]);
+          const sign = new THREE.Mesh(
+            new THREE.BoxGeometry(5.6, 2.2, 0.35),
+            new THREE.MeshStandardMaterial({ map: createStageSignTexture(cfg.id, GAME_STAGES[cfg.id - 1].shortName, GAME_STAGES[cfg.id - 1].accentColor, aniso) })
+          );
+          sign.position.set(0, cfg.y + 5.2, cfg.z - 3.8);
+          scene.add(sign);
+          const padMesh = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.18, 2.8), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.35 }));
+          padMesh.position.set(0, cfg.y + 0.09, cfg.z + 1.4);
+          scene.add(padMesh);
+          let gateMesh = null;
+          const gateZ = cfg.z - cfg.d / 2 + 0.3;
+          if (cfg.id < 5) {
+            gateMesh = new THREE.Mesh(new THREE.BoxGeometry(cfg.w - 1.2, 3.4, 0.35), new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: 0.48 }));
+            gateMesh.position.set(0, cfg.y + 1.7, gateZ);
+            scene.add(gateMesh);
+          }
+          checkpoints.push({ stageId: cfg.id, x: 0, y: cfg.y, z: cfg.z + 1.4, padMesh, gateMesh, gateZ });
+        });
+
+        const orbGeo = new THREE.OctahedronGeometry(0.42, 0);
+        const orbMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.45 });
+        const airOrbs = [[0,1.3,-8.5],[-1.2,1.6,-12.5],[0.8,1.9,-16.5],[0.8,2.2,-30.5],[-0.9,2.6,-54.5],[0,2.9,-78.5],[0.8,3.3,-104.5]].map(([x,y,z]) => {
+          const mesh = new THREE.Mesh(orbGeo, orbMat); mesh.position.set(x, y, z); scene.add(mesh);
+          return { mesh, baseY: y, collected: false };
+        });
+
+        const avatar = new THREE.Group();
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xfcd34d });
+        const vestMat = new THREE.MeshStandardMaterial({ color: 0x0284c7 });
+        const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a });
+        const capMat = new THREE.MeshStandardMaterial({ color: 0xef4444 });
+        const faceMat = new THREE.MeshStandardMaterial({ map: createAvatarFaceTexture(aniso) });
+        const legLP = new THREE.Group(); legLP.position.set(-0.24, 0.85, 0);
+        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.45), pantsMat); legL.position.y = -0.425; legLP.add(legL);
+        const legRP = new THREE.Group(); legRP.position.set(0.24, 0.85, 0);
+        const legR = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.45), pantsMat); legR.position.y = -0.425; legRP.add(legR);
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.95, 0.54), vestMat); torso.position.set(0, 1.32, 0);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.76, 0.76), [skinMat, skinMat, skinMat, skinMat, skinMat, faceMat]); head.position.set(0, 2.2, 0);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.22, 0.82), capMat); cap.position.set(0, 2.62, 0);
+        avatar.add(legLP, legRP, torso, head, cap);
+        scene.add(avatar);
+
+        const pos = new THREE.Vector3(0, 0, 1.5), safe = new THREE.Vector3(0, 0, 1.5);
+        let velY = 0, yaw = 0, camYaw = 0, grounded = true, jumpQ = false, walkC = 0;
+        const keys = {};
+        const clock = new THREE.Clock();
+        const _move = new THREE.Vector3(), _ct = new THREE.Vector3(), _lt = new THREE.Vector3();
+
+        function findFloor(x, z, py) {
+          let best = null;
+          for (const p of platforms) {
+            if (x + 0.36 >= p.minX && x - 0.36 <= p.maxX && z + 0.36 >= p.minZ && z - 0.36 <= p.maxZ && p.topY <= py + 0.65) {
+              if (best === null || p.topY > best) best = p.topY;
+            }
+          }
+          return best;
+        }
+
+        function tick() {
+          const dt = Math.min(clock.getDelta(), 0.08), el = clock.getElapsedTime();
+          let f = 0, r = 0;
+          if (keys["KeyW"] || keys["ArrowUp"]) f++; if (keys["KeyS"] || keys["ArrowDown"]) f--;
+          if (keys["KeyD"] || keys["ArrowRight"]) r++; if (keys["KeyA"] || keys["ArrowLeft"]) r--;
+          _move.set(0, 0, 0);
+          if (f || r) {
+            const s = Math.sin(camYaw), c = Math.cos(camYaw);
+            _move.set(-s * f + c * r, 0, -c * f - s * r).normalize();
+          }
+          let nz = pos.z + _move.z * 9.2 * dt;
+          for (const cp of checkpoints) {
+            if (!completedSet.has(cp.stageId) && cp.gateMesh && pos.z >= cp.gateZ + 0.45 && nz < cp.gateZ + 0.45) {
+              nz = cp.gateZ + 0.45;
+              if (!triggeredSet.has(cp.stageId)) { triggeredSet.add(cp.stageId); soundFX.playCheckpoint(); openStageModal(cp.stageId); }
+            }
+          }
+          pos.x = THREE.MathUtils.clamp(pos.x + _move.x * 9.2 * dt, -10, 10);
+          pos.z = THREE.MathUtils.clamp(nz, -129, 7);
+          if ((jumpQ || keys["Space"]) && grounded) { velY = 10.6; grounded = false; jumpQ = false; soundFX.playJump(); }
+          jumpQ = false;
+          const py = pos.y; velY -= 26 * dt; pos.y += velY * dt;
+          const fy = findFloor(pos.x, pos.z, py);
+          if (fy !== null && pos.y <= fy && velY <= 0) { pos.y = fy; velY = 0; grounded = true; } else grounded = false;
+          if (pos.y < -7) { pos.copy(safe); pos.y += 0.4; velY = 0; }
+          if (_move.lengthSq() > 0.01) { yaw = Math.atan2(-_move.x, -_move.z); walkC += dt * 11; } else walkC = 0;
+          const sw = grounded ? Math.sin(walkC) * 0.65 : 0.4;
+          legLP.rotation.x = sw; legRP.rotation.x = -sw;
+          avatar.position.copy(pos); avatar.rotation.y = yaw;
+
+          for (const cp of checkpoints) {
+            if ((pos.x - cp.x) ** 2 + (pos.z - cp.z) ** 2 < 4.5 && Math.abs(pos.y - cp.y) < 2.2) {
+              safe.set(cp.x, cp.y, cp.z + 1.2);
+              if (!completedSet.has(cp.stageId) && !triggeredSet.has(cp.stageId)) {
+                triggeredSet.add(cp.stageId); soundFX.playCheckpoint(); openStageModal(cp.stageId);
+              }
+            }
+          }
+          for (const o of airOrbs) {
+            if (o.collected) continue;
+            o.mesh.rotation.y = el * 2;
+            if ((pos.x - o.mesh.position.x) ** 2 + (pos.y + 1.1 - o.mesh.position.y) ** 2 + (pos.z - o.mesh.position.z) ** 2 < 1.8) {
+              o.collected = true; o.mesh.visible = false; soundFX.playCollectOrb(); state.orbs++; renderHUD();
+            }
+          }
+          _ct.set(pos.x + Math.sin(camYaw) * 9.8, pos.y + 5.4, pos.z + Math.cos(camYaw) * 9.8);
+          camera.position.lerp(_ct, 0.14);
+          _lt.set(pos.x, pos.y + 1.6, pos.z - 2.2);
+          camera.lookAt(_lt);
+          renderer.render(scene, camera);
+          requestAnimationFrame(tick);
+        }
+        tick();
+
+        return {
+          setInput: (k, v) => { keys[k] = v; },
+          jump: () => { jumpQ = true; },
+          unlockStage: (id) => {
+            completedSet.add(id);
+            const cp = checkpoints.find((c) => c.stageId === id);
+            if (cp) { cp.padMesh.material.color.setHex(0x22c55e); if (cp.gateMesh) cp.gateMesh.visible = false; }
+          },
+          teleport: (id) => {
+            const cp = checkpoints.find((c) => c.stageId === id);
+            if (!cp) return;
+            pos.set(cp.x, cp.y + 0.1, cp.z + 1.8); velY = 0; grounded = true; safe.copy(pos); triggeredSet.add(id);
+          },
+          reset: () => {
+            pos.set(0, 0, 1.5); safe.set(0, 0, 1.5); velY = 0; completedSet.clear(); triggeredSet.clear();
+            checkpoints.forEach((cp) => { cp.padMesh.material.color.setHex(0xfef08a); if (cp.gateMesh) cp.gateMesh.visible = true; });
+            airOrbs.forEach((o) => { o.collected = false; o.mesh.visible = true; });
+          },
+        };
+      }
+
+      const state = {
+        mode: "3d", score: 0, orbs: 0, completedStages: [], dockCollapsed: false, showTouchPad: false, scoreSent: false,
+        textStageIdx: 0, textScore: 0, textPhase: "primary", textWrongOpt: null, textAdaptive: null, textAdaptiveWrong: [], textAdaptiveFeedback: null, textHint: false, textSolved: false, textEarned: 0, textFinished: false,
+        selectedOrganId: null, matchedIds: [], matchFeedback: null,
+      };
+      const noopWorld = {
+        setInput: () => {},
+        jump: () => {},
+        unlockStage: () => {},
+        teleport: () => {},
+        reset: () => {},
+      };
+      let world = noopWorld;
+      let threeReady = false;
+      if (HAS_THREE && THREE) {
+        try {
+          world = initWorld(document.getElementById("canvas-container"));
+          threeReady = true;
+        } catch {
+          world = noopWorld;
+          threeReady = false;
+        }
+      }
+      const modalRoot = document.getElementById("modal-root");
+      const textContainer = document.getElementById("text-mode-container");
+      const canvasContainer = document.getElementById("canvas-container");
+      const topHud = document.getElementById("top-hud");
+      const bottomDockWrap = document.getElementById("bottom-dock-wrap");
+
+      function sendScoreOnce(finalScore) {
+        if (state.scoreSent) return;
+        state.scoreSent = true;
+        window.parent.postMessage({ type: 'score', score: finalScore, max: MAX_TOTAL_POINTS }, '*');
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalRoot.innerHTML) { modalRoot.innerHTML = ""; return; }
+        world.setInput(e.code, true);
+      });
+      window.addEventListener("keyup", (e) => world.setInput(e.code, false));
+
+      function renderHUD() {
+        const nextId = Math.min(state.completedStages.length + 1, 5);
+        document.getElementById("hud-stage").textContent = "المرحلة " + nextId + " من 5";
+        document.getElementById("hud-score").textContent = state.score + " / " + MAX_TOTAL_POINTS + " نقطة";
+        document.getElementById("hud-orbs").textContent = "كرات الهواء: " + state.orbs;
+        const nb = document.getElementById("btn-next-stage-q");
+        if (state.completedStages.length >= 5) nb.classList.add("hidden");
+        else { nb.classList.remove("hidden"); document.getElementById("btn-next-stage-label").textContent = "سؤال المرحلة " + nextId; }
+        const wrap = document.getElementById("dock-stage-buttons"); wrap.innerHTML = "";
+        GAME_STAGES.forEach((st) => {
+          const done = state.completedStages.includes(st.id), cur = st.id === nextId && !done, lock = st.id > state.completedStages.length + 1;
+          const b = document.createElement("button"); b.type = "button"; b.disabled = lock;
+          b.className = "rbx-btn flex h-10 items-center gap-1.5 rounded-xl px-3 font-display text-xs font-bold tabular-nums whitespace-nowrap " +
+            (done ? "border-b-4 border-emerald-700 bg-emerald-500 text-white" : cur ? "border-b-4 border-sky-700 bg-sky-500 text-white" : "border border-slate-200 bg-slate-100 text-slate-400");
+          b.innerHTML = "<span>" + st.id + "</span><span class='hidden sm:inline'>" + st.shortName + "</span>";
+          b.onclick = () => { if (!lock) { world.teleport(st.id); if (!done) openStageModal(st.id); } };
+          wrap.appendChild(b);
+        });
+      }
+
+      function openStoryModal(isLaunch) {
+        modalRoot.innerHTML = `
+          <div class="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/65 p-4" role="dialog">
+            <div class="w-full max-w-xl rounded-2xl border-2 border-sky-200 bg-white p-6 shadow-2xl">
+              <p class="text-sm font-bold text-sky-700">مصدر تعليمي مفتوح · ${OER_CONFIG.originalAuthor} · ${OER_CONFIG.licenseCode}</p>
+              <h2 class="mt-1 font-display text-2xl font-black text-slate-900">${OER_CONFIG.title}</h2>
+              <div class="mt-4 rounded-xl border border-slate-200 bg-sky-50 p-4">
+                <p class="font-display text-sm font-bold text-sky-900">القصة الافتتاحية:</p>
+                <p class="mt-1.5 text-base leading-relaxed text-slate-800">${OER_CONFIG.openingStory}</p>
+              </div>
+              <details class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+                <summary class="cursor-pointer font-display font-bold text-slate-900">الوصف النصي الثابت لمراحل الرحلة الخمس (بديل المجسم ثلاثي الأبعاد)</summary>
+                <ol class="mt-2 list-decimal pr-5 space-y-1 text-slate-700">
+                  ${GAME_STAGES.map((s) => `<li><b>${s.shortName}:</b> ${s.zoneSubtitle}</li>`).join("")}
+                </ol>
+              </details>
+              <button id="btn-close-story" type="button" class="rbx-btn mt-5 w-full rounded-xl border-b-4 border-emerald-700 bg-emerald-500 px-6 py-3.5 font-display text-lg font-extrabold text-white">${isLaunch ? "ابدأ المغامرة الآن" : "متابعة اللعب"}</button>
+            </div>
+          </div>`;
+        document.getElementById("btn-close-story").onclick = () => { modalRoot.innerHTML = ""; };
+      }
+
+      function openOerModal() {
+        const listHtml = OER_CONFIG.freedoms5R.map((f) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <p class="font-display text-sm font-bold text-slate-900">${f.arabicTitle}</p>
+            <p class="mt-1 text-xs text-slate-700">${f.description}</p>
+          </div>`).join("");
+        modalRoot.innerHTML = `
+          <div class="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/65 p-4" role="dialog">
+            <div class="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-2 border-sky-200 bg-white p-6 shadow-2xl">
+              <h2 class="font-display text-xl font-black text-slate-900">مصدر تعليمي مفتوح (OER) — الحريات الخمس 5R</h2>
+              <p class="mt-2 rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm font-semibold text-sky-950">${OER_CONFIG.attributionLine}</p>
+              <div class="mt-4 space-y-2.5">${listHtml}</div>
+              <button id="btn-close-oer" type="button" class="rbx-btn mt-5 w-full rounded-xl border-b-4 border-slate-800 bg-slate-900 px-5 py-3 font-display text-sm font-bold text-white">إغلاق</button>
+            </div>
+          </div>`;
+        document.getElementById("btn-close-oer").onclick = () => { modalRoot.innerHTML = ""; };
+      }
+
+      function openStageModal(stageId) {
+        const st = GAME_STAGES.find((s) => s.id === stageId);
+        if (!st) return;
+        const correctOpt = st.options.find((o) => o.isCorrect) || st.options[0];
+        let phase = "primary", showHint = false, wrongOpt = null, adaptive = null, adaptiveWrong = [], adaptiveFeedback = null, solved = false, earned = st.points;
+        function draw() {
+          const activeOpts = phase === "adaptive" && adaptive ? adaptive.options : st.options;
+          const activeHint = phase === "adaptive" && adaptive ? adaptive.hint : st.hint;
+          const activeQuestion = phase === "adaptive" && adaptive ? adaptive.question : st.question;
+          let bodyHtml = "";
+          if (phase === "clarify" && wrongOpt && adaptive) {
+            bodyHtml = `
+              <div class="mt-4 space-y-4">
+                <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-950">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-display text-base font-extrabold">إجابة غير صحيحة: «${wrongOpt.label}»</span>
+                    <span class="tabular-nums font-display text-sm font-bold text-rose-700">0 نقاط لهذه المرحلة</span>
+                  </div>
+                  <p class="mt-2 text-sm">${wrongOpt.wrongFeedback || "هذا الاختيار غير صحيح لهذه المرحلة."}</p>
+                  <p class="mt-1.5 text-xs font-semibold text-rose-800">تشخيص الخطأ: ${adaptive.errorDiagnosis}</p>
+                </div>
+                <div class="rounded-xl border-2 border-emerald-300 bg-emerald-50 p-4 text-emerald-950">
+                  <p class="font-display text-base font-extrabold text-emerald-900">توضيح الإجابة الصحيحة: «${correctOpt.label}»</p>
+                  <p class="mt-1.5 text-sm">${st.sourceSummary}</p>
+                </div>
+                <div class="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">لن تُحتسب علامة لهذه المرحلة، والآن سنطرح السؤال بصيغة أخرى تتكيّف مع خطئك لتتأكّد من فهمك قبل الانتقال للمرحلة التالية.</div>
+                <button id="btn-q-adaptive" type="button" class="rbx-btn w-full rounded-xl border-b-4 border-sky-700 bg-sky-500 px-5 py-3.5 font-display text-base font-extrabold text-white">الانتقال إلى السؤال البديل بصيغة أخرى</button>
+              </div>`;
+          } else {
+            bodyHtml = `
+              ${phase === "adaptive" ? `<div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-950">سؤال بديل مكيّف حسب خطئك السابق · إعادة المحاولة (بدون علامة: 0 نقاط)</div>` : ""}
+              <h2 class="mt-4 font-display text-xl font-extrabold text-slate-900">${activeQuestion}</h2>
+              <div class="mt-5 space-y-3">
+                ${activeOpts.map((opt, idx) => {
+                  const w = phase === "adaptive" && adaptiveWrong.includes(opt.id), ok = solved && opt.isCorrect;
+                  let cls = "border-2 border-slate-200 border-b-4 bg-slate-50 text-slate-900";
+                  if (ok) cls = "border-2 border-emerald-600 border-b-4 bg-emerald-50 text-emerald-950";
+                  else if (w) cls = "border-2 border-rose-300 bg-rose-50 text-rose-900 opacity-85";
+                  return `<button data-opt="${opt.id}" type="button" ${solved || w ? "disabled" : ""} class="q-opt rbx-btn flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-right font-display text-base font-bold ${cls}">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-sm text-white">${idx + 1}</span><span>${opt.label}</span>
+                  </button>`;
+                }).join("")}
+              </div>
+              ${!solved ? `<div class="mt-4"><button id="btn-q-hint" type="button" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm font-bold text-amber-900">${showHint ? "إخفاء التلميح" : "تلميح (لا يكشف الإجابة)"}</button>${showHint ? `<div class="mt-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">${activeHint}</div>` : ""}</div>` : ""}
+              ${phase === "adaptive" && adaptiveFeedback && !solved ? `<div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-950"><p class="font-bold">تذكير تصحيحي:</p><p>${adaptiveFeedback}</p></div>` : ""}
+              ${solved ? `<div class="mt-5 space-y-4"><div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950"><p class="font-display font-extrabold">${phase === "adaptive" ? "أحسنت في المحاولة البديلة!" : "إجابة صحيحة!"} (${earned > 0 ? "+" + earned + " نقاط" : "0 نقاط"})</p><p class="mt-1 text-sm">${phase === "adaptive" && adaptive ? adaptive.takeaway : st.sourceSummary}</p></div><button id="btn-q-continue" type="button" class="rbx-btn w-full rounded-xl border-b-4 border-emerald-700 bg-emerald-500 px-5 py-3.5 font-display text-base font-extrabold text-white">${st.id === 5 ? "إنهاء الرحلة وعرض النتيجة" : "الانتقال إلى المرحلة التالية"}</button></div>` : ""}`;
+          }
+          modalRoot.innerHTML = `
+            <div class="fixed inset-0 z-30 flex items-center justify-center bg-slate-950/60 p-4" role="dialog">
+              <div class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border-2 border-slate-200 bg-white p-6 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3 text-sm text-slate-600">
+                  <div><span class="font-display font-bold text-slate-900">${st.title}</span> · <span class="font-semibold ${earned === 0 ? "text-rose-700" : "text-sky-700"}">${earned === 0 ? "0 نقاط (محاولة تصحيحية)" : st.points + " نقاط"}</span></div>
+                  <button id="btn-q-close" type="button" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-500">العودة للحركة</button>
+                </div>
+                ${bodyHtml}
+              </div>
+            </div>`;
+          document.getElementById("btn-q-close").onclick = () => { modalRoot.innerHTML = ""; };
+          const ab = document.getElementById("btn-q-adaptive");
+          if (ab) ab.onclick = () => { phase = "adaptive"; showHint = false; draw(); };
+          const hb = document.getElementById("btn-q-hint");
+          if (hb) hb.onclick = () => { showHint = !showHint; draw(); };
+          modalRoot.querySelectorAll(".q-opt").forEach((b) => {
+            b.onclick = () => {
+              const opt = activeOpts.find((o) => o.id === b.dataset.opt);
+              if (!opt || solved) return;
+              if (phase === "primary") {
+                if (opt.isCorrect) { earned = st.points; solved = true; if (st.id === 5) soundFX.playVictory(); else soundFX.playCorrect(); }
+                else { soundFX.playWrong(); earned = 0; wrongOpt = opt; adaptive = getAdaptiveRetry(st, opt); adaptiveWrong = []; adaptiveFeedback = null; showHint = false; phase = "clarify"; }
+              } else if (phase === "adaptive") {
+                if (opt.isCorrect) { earned = 0; solved = true; adaptiveFeedback = null; if (st.id === 5) soundFX.playVictory(); else soundFX.playCorrect(); }
+                else { soundFX.playWrong(); if (!adaptiveWrong.includes(opt.id)) adaptiveWrong.push(opt.id); adaptiveFeedback = opt.wrongFeedback || "انتبه للتوضيح السابق واختر الإجابة الصحيحة."; }
+              }
+              draw();
+            };
+          });
+          const cb = document.getElementById("btn-q-continue");
+          if (cb) cb.onclick = () => {
+            if (!state.completedStages.includes(st.id)) state.completedStages.push(st.id);
+            state.score += earned; world.unlockStage(st.id); modalRoot.innerHTML = ""; renderHUD();
+            if (st.id === 5) openVictoryModal();
+          };
+        }
+        draw();
+      }
+
+      function openVictoryModal() {
+        const perf = getPerformanceMessage(state.score);
+        sendScoreOnce(state.score);
+        modalRoot.innerHTML = `
+          <div class="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/65 p-4" role="dialog">
+            <div class="w-full max-w-lg rounded-2xl border-2 border-emerald-300 bg-white p-6 text-center shadow-2xl">
+              <p class="text-xs font-bold text-amber-700">[تحتاج إلى تحقق] تصنيف مستوى الأداء</p>
+              <h2 class="mt-1 font-display text-2xl font-black text-slate-900">${perf.levelTitle}</h2>
+              <p class="mt-3 text-base text-slate-700">${perf.message}</p>
+              <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+                <button id="btn-v-reset" type="button" class="rbx-btn flex-1 rounded-xl border-b-4 border-emerald-700 bg-emerald-500 px-5 py-3 font-display text-base font-extrabold text-white">العب مرة أخرى</button>
+                <button id="btn-v-text" type="button" class="rbx-btn flex-1 rounded-xl border-b-4 border-sky-700 bg-sky-500 px-5 py-3 font-display text-base font-extrabold text-white">الوضع النصي البديل</button>
+              </div>
+            </div>
+          </div>`;
+        document.getElementById("btn-v-reset").onclick = () => { modalRoot.innerHTML = ""; resetAll(); };
+        document.getElementById("btn-v-text").onclick = () => { modalRoot.innerHTML = ""; switchMode("text"); };
+      }
+
+      function renderTextMode() {
+        const st = GAME_STAGES[state.textStageIdx];
+        const correctOpt = st.options.find((o) => o.isCorrect) || st.options[0];
+        const tier = getPerformanceMessage(state.textScore);
+        if (state.textFinished) sendScoreOnce(state.textScore);
+        const activeOpts = state.textPhase === "adaptive" && state.textAdaptive ? state.textAdaptive.options : st.options;
+        const activeQuestion = state.textPhase === "adaptive" && state.textAdaptive ? state.textAdaptive.question : st.question;
+        let quizInner = "";
+        if (state.textFinished) {
+          quizInner = `
+            <h3 class="font-display text-2xl font-black">${tier.levelTitle}</h3>
+            <p class="mt-2 text-base text-slate-700">${tier.message}</p>
+            <button id="btn-t-restart" type="button" class="rbx-btn mt-4 rounded-xl border-b-4 border-sky-700 bg-sky-500 px-5 py-3 font-display text-sm font-bold text-white">إعادة المحاولة</button>`;
+        } else if (state.textPhase === "clarify" && state.textWrongOpt && state.textAdaptive) {
+          quizInner = `
+            <div class="flex justify-between border-b border-slate-200 pb-3 text-sm"><span class="font-display font-bold">${st.title}</span><span class="font-bold text-sky-700">${state.textScore} / ${MAX_TOTAL_POINTS}</span></div>
+            <div class="mt-4 space-y-4">
+              <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-950">
+                <div class="flex flex-wrap justify-between gap-2 font-display font-extrabold"><span>إجابة غير صحيحة: «${state.textWrongOpt.label}»</span><span class="text-rose-700">0 نقاط لهذه المرحلة</span></div>
+                <p class="mt-1.5">${state.textWrongOpt.wrongFeedback || "هذا الاختيار غير صحيح لهذه المرحلة."}</p>
+                <p class="mt-1 text-xs font-semibold text-rose-800">تشخيص الخطأ: ${state.textAdaptive.errorDiagnosis}</p>
+              </div>
+              <div class="rounded-xl border-2 border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950">
+                <p class="font-display text-base font-extrabold text-emerald-900">توضيح الإجابة الصحيحة: «${correctOpt.label}»</p>
+                <p class="mt-1.5">${st.sourceSummary}</p>
+              </div>
+              <div class="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">لن تُحتسب علامة لهذه المرحلة، والآن سنطرح السؤال بصيغة أخرى تتكيّف مع خطئك لتتأكّد من الفهم قبل الانتقال للمرحلة التالية.</div>
+              <button id="btn-t-adaptive" type="button" class="rbx-btn rounded-xl border-b-4 border-sky-700 bg-sky-500 px-6 py-3 font-display text-base font-bold text-white">طرح السؤال بصيغة أخرى تتكيّف مع خطئك</button>
+            </div>`;
+        } else {
+          quizInner = `
+            <div class="flex justify-between border-b border-slate-200 pb-3 text-sm"><span class="font-display font-bold">${st.title}</span><span class="font-bold text-sky-700">${state.textScore} / ${MAX_TOTAL_POINTS}</span></div>
+            ${state.textPhase === "adaptive" ? `<div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-950">سؤال بديل مكيّف حسب خطئك السابق · إعادة المحاولة (بدون علامة: 0 نقاط)</div>` : ""}
+            <h3 class="mt-4 font-display text-xl font-extrabold">${activeQuestion}</h3>
+            <div class="mt-4 space-y-3">${activeOpts.map((opt, idx) => {
+              const w = state.textPhase === "adaptive" && state.textAdaptiveWrong.includes(opt.id), ok = state.textSolved && opt.isCorrect;
+              return `<button data-topt="${opt.id}" type="button" ${state.textSolved || w ? "disabled" : ""} class="t-opt rbx-btn flex w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-right font-display font-bold ${ok ? "border-emerald-600 bg-emerald-50" : w ? "border-rose-300 bg-rose-50" : "border-slate-200 bg-slate-50"}"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-sm text-white">${idx + 1}</span><span>${opt.label}</span></button>`;
+            }).join("")}</div>
+            ${state.textPhase === "adaptive" && state.textAdaptiveFeedback && !state.textSolved ? `<div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-950">${state.textAdaptiveFeedback}</div>` : ""}
+            ${state.textSolved ? `<div class="mt-4 space-y-3"><div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"><p class="font-display font-bold">${state.textPhase === "adaptive" ? "أحسنت في المحاولة البديلة! (0 نقاط)" : "إجابة صحيحة! (+" + state.textEarned + " نقاط)"}</p><p class="mt-1">${state.textPhase === "adaptive" && state.textAdaptive ? state.textAdaptive.takeaway : st.sourceSummary}</p></div><button id="btn-t-next" type="button" class="rbx-btn rounded-xl border-b-4 border-emerald-700 bg-emerald-500 px-6 py-3 font-display font-bold text-white">${state.textStageIdx < 4 ? "الانتقال للمرحلة التالية" : "عرض النتيجة النهائية"}</button></div>` : ""}`;
+        }
+        textContainer.innerHTML = `
+          <div class="mx-auto max-w-4xl space-y-6 pb-24">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+              <div>
+                <p class="text-sm font-semibold text-sky-700">الوضع النصي البديل · ${OER_CONFIG.originalAuthor} · ${OER_CONFIG.licenseCode}</p>
+                <h1 class="mt-1 font-display text-2xl font-black text-slate-900">${OER_CONFIG.title}</h1>
+              </div>
+              <button id="btn-back-3d" type="button" class="rbx-btn rounded-xl border-b-4 border-sky-700 bg-sky-500 px-5 py-2.5 font-display text-sm font-bold text-white">العودة إلى العالم ثلاثي الأبعاد</button>
+            </div>
+            <section class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-base leading-relaxed text-slate-700">${OER_CONFIG.openingStory}</p></section>
+            <section class="rounded-2xl border border-sky-200 bg-sky-50/60 p-4">
+              <h2 class="font-display text-sm font-extrabold text-sky-950">خريطة مراحل اللعبة الخمس (وصف نصي بديل لعالم 3D)</h2>
+              <ol class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5 text-xs">
+                ${GAME_STAGES.map((s) => `<li class="rounded-lg border ${s.id === st.id ? "border-sky-600 bg-white" : "border-sky-200 bg-white/70"} p-2.5"><b class="text-sky-900">${s.id}. ${s.shortName}</b><br/><span class="text-slate-600">${s.zoneSubtitle}</span></li>`).join("")}
+              </ol>
+            </section>
+            <section class="rounded-2xl border border-slate-200 bg-white p-6">${quizInner}</section>
+          </div>`;
+        document.getElementById("btn-back-3d").onclick = () => switchMode("3d");
+        const ta = document.getElementById("btn-t-adaptive");
+        if (ta) ta.onclick = () => { state.textPhase = "adaptive"; renderTextMode(); };
+        textContainer.querySelectorAll(".t-opt").forEach((b) => {
+          b.onclick = () => {
+            const opt = activeOpts.find((o) => o.id === b.dataset.topt);
+            if (!opt || state.textSolved) return;
+            if (state.textPhase === "primary") {
+              if (opt.isCorrect) { state.textScore += st.points; state.textEarned = st.points; state.textSolved = true; soundFX.playCorrect(); }
+              else { soundFX.playWrong(); state.textEarned = 0; state.textWrongOpt = opt; state.textAdaptive = getAdaptiveRetry(st, opt); state.textAdaptiveWrong = []; state.textAdaptiveFeedback = null; state.textPhase = "clarify"; }
+            } else if (state.textPhase === "adaptive") {
+              if (opt.isCorrect) { state.textEarned = 0; state.textSolved = true; state.textAdaptiveFeedback = null; soundFX.playCorrect(); }
+              else { soundFX.playWrong(); if (!state.textAdaptiveWrong.includes(opt.id)) state.textAdaptiveWrong.push(opt.id); state.textAdaptiveFeedback = opt.wrongFeedback || "انتبه للتوضيح السابق واختر الإجابة الصحيحة."; }
+            }
+            renderTextMode();
+          };
+        });
+        const tn = document.getElementById("btn-t-next");
+        if (tn) tn.onclick = () => {
+          if (state.textStageIdx < 4) { state.textStageIdx++; state.textPhase = "primary"; state.textWrongOpt = null; state.textAdaptive = null; state.textAdaptiveWrong = []; state.textAdaptiveFeedback = null; state.textSolved = false; state.textEarned = 0; }
+          else state.textFinished = true;
+          renderTextMode();
+        };
+        const tr = document.getElementById("btn-t-restart");
+        if (tr) tr.onclick = () => { state.textStageIdx = 0; state.textScore = 0; state.textPhase = "primary"; state.textWrongOpt = null; state.textAdaptive = null; state.textAdaptiveWrong = []; state.textAdaptiveFeedback = null; state.textSolved = false; state.textEarned = 0; state.textFinished = false; renderTextMode(); };
+      }
+
+      function switchMode(next) {
+        state.mode = next;
+        canvasContainer.classList.toggle("hidden", next === "text");
+        topHud.classList.toggle("hidden", next === "text");
+        bottomDockWrap.classList.toggle("hidden", next === "text");
+        textContainer.classList.toggle("hidden", next !== "text");
+        if (next === "text") renderTextMode();
+      }
+      function resetAll() {
+        state.score = 0; state.orbs = 0; state.completedStages = []; world.reset(); renderHUD();
+      }
+      document.getElementById("btn-switch-text").onclick = () => switchMode("text");
+      document.getElementById("btn-next-stage-q").onclick = () => { const nid = Math.min(state.completedStages.length + 1, 5); world.teleport(nid); openStageModal(nid); };
+      document.getElementById("btn-open-story").onclick = () => openStoryModal(false);
+      document.getElementById("btn-open-oer").onclick = () => openOerModal();
+      document.getElementById("btn-reset-game").onclick = resetAll;
+      document.getElementById("btn-toggle-mute").onclick = (e) => { soundFX.muted = !soundFX.muted; e.currentTarget.textContent = soundFX.muted ? "الصوت: صامت" : "الصوت: يعمل"; };
+      document.getElementById("btn-toggle-dock").onclick = () => {
+        state.dockCollapsed = !state.dockCollapsed;
+        document.getElementById("bottom-dock").classList.toggle("hidden", state.dockCollapsed);
+        document.getElementById("dock-toggle-label").textContent = state.dockCollapsed ? "إظهار شريط التحكم" : "إخفاء شريط التحكم";
+      };
+      document.getElementById("btn-toggle-touch").onclick = () => {
+        state.showTouchPad = !state.showTouchPad;
+        document.getElementById("touch-pad-row").classList.toggle("hidden", !state.showTouchPad);
+      };
+      document.getElementById("btn-touch-jump").onclick = () => world.jump();
+      document.querySelectorAll(".touch-dir").forEach((btn) => {
+        btn.addEventListener("pointerdown", () => world.setInput(btn.dataset.key, true));
+        btn.addEventListener("pointerup", () => world.setInput(btn.dataset.key, false));
+        btn.addEventListener("pointerleave", () => world.setInput(btn.dataset.key, false));
+      });
+      renderHUD();
+      if (
+        !threeReady ||
+        window.__OER_INITIAL_MODE === "text" ||
+        new URLSearchParams(window.location.search).get("mode") === "text"
+      ) {
+        switchMode("text");
+      } else {
+        openStoryModal(true);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تقرير اختبار قارئ الشاشة ولوحة المفاتيح والتوافق — رحلة الهواء في الجهاز التّنفّسيّ</title>
+    <meta name="author" content="الأستاذ علاء عودة" />
+    <meta name="license" content="CC BY 4.0" />
+    <meta name="version" content="2.2.0" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.55; padding: 20px; }
+      main { max-width: 1220px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px; }
+      h1 { margin: 0 0 6px; font-size: 22px; }
+      .notice { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px; font-size: 13px; margin: 12px 0; }
+      .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .btn { border: 1px solid #047857; background: #059669; color: #fff; padding: 8px 14px; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; }
+      .tbl-wrap { overflow-x: auto; margin-top: 10px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: right; vertical-align: top; }
+      th { background: #f1f5f9; }
+      .signoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+      .field { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 12px; min-height: 54px; }
+      @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } main { border: 0; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>تقرير اختبار قارئ الشاشة ولوحة المفاتيح والتوافق (WCAG 2.2) — v2.2.0</h1>
+      <p style="margin:0;font-size:13px;color:#334155;">رحلة الهواء في الجهاز التّنفّسيّ · إعداد: الأستاذ علاء عودة · التاريخ: 2026-12-26 · نتائج الفحص الآلي الساكن: <b>9 / 9 ناجح</b></p>
+      <div class="notice">
+        <b>منهجية التوثيق والشفافية:</b> أُجري الفحص الآلي الساكن (Automated Static/DOM Audit) للتحقق من انعدام روابط CDN الخارجية، ووجود <code>lang="ar" dir="rtl"</code>، وروابط تخطي المحتوى، وحلقات التركيز المرئي <code>:focus-visible</code>، ووسوم <code>role="dialog"</code> و<code>aria-live="polite"</code>، واختصارات لوحة المفاتيح، والنص البديل للصور وترجمة الفيديو. أما اختبارات الاستماع البشري الفعلية عبر <b>NVDA</b> و<b>VoiceOver</b> واختبارات المتصفحات والأجهزة الحقيقية فهي موثّقة أدناه كبروتوكول جاهز للتنفيذ والتوقيع دون ادّعاء نتائج بشرية لم تُسجَّل بعد.
+      </div>
+      <div class="bar no-print">
+        <button type="button" class="btn" onclick="window.print()">طباعة التقرير / PDF</button>
+        <a href="../source-data-5r/accessibility-test-report.json" class="btn" style="background:#0284c7;border-color:#0369a1;">فتح تقرير JSON</a>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>الرمز</th><th>الجانب / معيار WCAG</th><th>حالة الاختبار والإجراء</th><th>النتيجة المتوقعة</th><th>الفحص الآلي الساكن</th><th>التوقيع البشري (NVDA/VoiceOver)</th></tr></thead>
+          <tbody><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T01</td>
+    <td><b>العمل دون اتصال وصفر CDN</b><br/><small style="color:#0369a1;">الخصوصية والعمل دون إنترنت</small></td>
+    <td><b>انعدام أي طلب شبكة خارجي (Zero External Requests)</b><br/><small style="color:#475569;">فصل الإنترنت وفتح DevTools → Network ثم تحميل index.html والتنقل بين الموارد الستة.</small></td>
+    <td>0 طلبات إلى fonts.googleapis.com أو cdn.tailwindcss.com أو cdn.jsdelivr.net، مع عمل CSS وThree.js والصور والفيديو محلياً.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>فحص نصي آلي يؤكد خلو جميع ملفات HTML المصدَّرة من روابط CDN، وتضمين oer-offline.css وvendor/three محلياً.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>Chrome DevTools (Offline mode) / Firefox Network</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T02</td>
+    <td><b>لوحة المفاتيح</b><br/><small style="color:#0369a1;">WCAG 2.2 — 2.4.1</small></td>
+    <td><b>رابط تخطي المحتوى الرئيسي (Skip Link)</b><br/><small style="color:#475569;">الضغط على زر Tab فور فتح الصفحة أو البوابة الموحّدة.</small></td>
+    <td>يظهر رابط «تخطَّ إلى المحتوى الرئيسي» في أعلى اليمين وبضغطة Enter ينتقل التركيز إلى &lt;main&gt;.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>وجود صنف .skip-link ورابط #main-content في البوابة والتطبيق الأساسي.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>Keyboard Only (Chrome / Edge / Firefox)</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T03</td>
+    <td><b>لوحة المفاتيح</b><br/><small style="color:#0369a1;">WCAG 2.2 — 2.1.1 &amp; 2.4.7</small></td>
+    <td><b>التنقل الكامل ومؤشر التركيز المرئي (:focus-visible)</b><br/><small style="color:#475569;">التنقل عبر Tab وShift+Tab بين جميع التبويبات والأزرار وحقول الاختيار دون استخدام الفأرة.</small></td>
+    <td>يظهر إطار تركيز أزرق واضح (3px solid #0284c7) حول كل عنصر تفاعلي بترتيب RTL منطقي.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>تعريف قاعدة :focus-visible العالمية داخل oer-offline.css وعدم استخدام outline:none بلا بديل.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>Keyboard Only (Desktop + LMS iframe)</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T04</td>
+    <td><b>لوحة المفاتيح</b><br/><small style="color:#0369a1;">WCAG 2.2 — 2.1.2 &amp; 4.1.2</small></td>
+    <td><b>النوافذ الحوارية (role=dialog) ومفتاح Esc واختصارات 1/2/3</b><br/><small style="color:#475569;">فتح نافذة السؤال أو مركز الحوكمة، استخدام 1/2/3 للاختيار وEnter للمتابعة ثم Esc للإغلاق.</small></td>
+    <td>عدم حدوث مصيدة لوحة مفاتيح (Keyboard Trap)، وإغلاق جميع النوافذ عبر مفتاح Esc.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>مستمعات keydown لمفتاح Escape وrole=&quot;dialog&quot; وaria-modal=&quot;true&quot; في النوافذ التفاعلية.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>NVDA + Chrome / VoiceOver + Safari</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T05</td>
+    <td><b>لوحة المفاتيح</b><br/><small style="color:#0369a1;">WCAG 2.2 — 2.1.1 &amp; 4.1.2</small></td>
+    <td><b>استكشاف البديل ثنائي الأبعاد (2D SVG) دون WebGL</b><br/><small style="color:#475569;">الانتقال بـ Tab إلى أعضاء الجهاز التنفسي في نموذج SVG وضغط Enter أو Space وتجربة زري الشهيق والزفير.</small></td>
+    <td>يُحدَّث شرح العضو وحالة التنفس فوراً ويُعلن لقارئ الشاشة عبر aria-live=&quot;polite&quot;.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>وجود tabindex وrole=&quot;button&quot; وonKeyDown (Enter/Space) وaria-live=&quot;polite&quot; في Worksheet3DViewer وورقة العمل المستقلة.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>Keyboard Only + NVDA / VoiceOver</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T06</td>
+    <td><b>قارئ الشاشة</b><br/><small style="color:#0369a1;">WCAG 2.2 — 4.1.3</small></td>
+    <td><b>إعلان التغذية الراجعة التكيفية ونتائج التقويم (aria-live)</b><br/><small style="color:#475569;">اختيار إجابة خاطئة ثم صحيحة في الوضع النصي أو الاختبار القبلي/الختامي مع تشغيل قارئ الشاشة.</small></td>
+    <td>يقرأ قارئ الشاشة التغذية الراجعة التفسيرية تلقائياً دون الحاجة لتحريك المؤشر.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>وسم role=&quot;status&quot; وaria-live=&quot;polite&quot; على مناطق الرسائل التصحيحية والنتائج.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>NVDA (Windows) / VoiceOver (macOS &amp; iOS)</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T07</td>
+    <td><b>قارئ الشاشة</b><br/><small style="color:#0369a1;">WCAG 2.2 — 3.1.1 &amp; 4.1.2</small></td>
+    <td><b>إعلان اللغة واتجاه القراءة (lang=ar dir=rtl) وبنية العناوين</b><br/><small style="color:#475569;">فحص قراءة النطق العربي وتنقل قارئ الشاشة بين العناوين (H) والمعالم (&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;).</small></td>
+    <td>يستخدم قارئ الشاشة النطق العربي السليم ويتنقل بين المعالم الرئيسية والتبويبات (role=tablist/tab).</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>جميع ملفات HTML المصدَّرة تحتوي lang=&quot;ar&quot; dir=&quot;rtl&quot; و&lt;title&gt; ومعلم &lt;main&gt;.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>NVDA + Firefox / VoiceOver + Safari</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T08</td>
+    <td><b>الوسائط والنص البديل</b><br/><small style="color:#0369a1;">WCAG 2.2 — 1.1.1 &amp; 1.2.2</small></td>
+    <td><b>النص البديل للصور (alt) وترجمة الفيديو العربية (VTT/SRT) والنص الكامل</b><br/><small style="color:#475569;">تشغيل الفيديو مع إيقاف الصوت والتحقق من ظهور الترجمة، ومراجعة النص البديل لجميع صور القصة والورقة.</small></td>
+    <td>كل صورة تعليمية لها alt وصفي عربي، والفيديو مزوّد بترجمة WebVTT/SRT ونص كامل قابل للبحث.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>تم التحقق من توليد subtitles-ar.vtt وsubtitles-ar.srt ووجود سمة alt لجميع الصور المضمَّنة.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>NVDA / VoiceOver + Visual Caption Check</small></td>
+  </tr><tr>
+    <td dir="ltr" style="font-family:monospace;font-weight:700;">A11Y-T09</td>
+    <td><b>تقليل الحركة والطباعة</b><br/><small style="color:#0369a1;">WCAG 2.2 — 2.3.3 &amp; 1.4.4</small></td>
+    <td><b>احترام تقليل الحركة (prefers-reduced-motion) وجودة الطباعة (A4)</b><br/><small style="color:#475569;">تفعيل تقليل الحركة من إعدادات النظام وتجربة تكبير المتصفح 200% وطباعة ورقة العمل والدليل (Ctrl+P).</small></td>
+    <td>تتوقف الحركات الانتقالية المزعجة، ويبقى النص مقروءاً دون قصّ، وتختفي أزرار .no-print عند الطباعة.</td>
+    <td><span style="background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:6px;font-weight:700;">نجح آلياً</span><br/><small>تضمين @media (prefers-reduced-motion: reduce) و@media print داخل oer-offline.css.</small></td>
+    <td><span style="background:#fef3c7;color:#78350f;padding:3px 8px;border-radius:6px;font-weight:700;">بانتظار توقيع بشري</span><br/><small>System Settings + Browser Print Preview</small></td>
+  </tr></tbody>
+        </table>
+      </div>
+      <h2 style="margin:22px 0 8px;font-size:16px;">مصفوفة اختبار التوافق والأداء (Chrome · Firefox · Edge × حاسوب/لوحي/هاتف)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>الرمز</th><th>المتصفح / الجهاز</th><th>الهدف الأدائي</th><th>الفحص الآلي</th><th>التحقق الفعلي</th><th>ملاحظات</th></tr></thead>
+          <tbody><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-01</td>
+      <td><b>Chrome</b> — حاسوب مكتبي<br/><small>1366×768 / 1920×1080</small></td>
+      <td>فتح فوري &lt; 1.5 ثانية (محلياً) · 0 أخطاء Console</td>
+      <td>فحص بناء Vite وسلامة جافاسكربت (vm.Script) وصفر CDN ناجح.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>اختبر القصة والفيديو وورقة العمل واللعبة 3D والتبديل للبديل 2D ومؤشر التقدّم.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-02</td>
+      <td><b>Chrome</b> — لوحي (Tablet)<br/><small>768×1024</small></td>
+      <td>التحكم باللمس واضح · عدم قصّ الأشرطة أو الجداول</td>
+      <td>تجاوب Tailwind CSS v4 (md/lg grid) وميتا viewport مفعّلة.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>تحقّق من أزرار اللمس في اللعبة 3D وسهولة تمرير الجداول أفقياً.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-03</td>
+      <td><b>Chrome</b> — هاتف (Mobile)<br/><small>390×844</small></td>
+      <td>قراءة مريحة دون تكبير قسري · النسخة الخفيفة للطباعة متاحة</td>
+      <td>وجود overflow-x-auto على الجداول وflex-wrap على شريط التبويبات.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>يُوصى باختبار تبويب 7 (النسخة الخفيفة) على الأجهزة ذات الذاكرة المحدودة.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-04</td>
+      <td><b>Firefox</b> — حاسوب مكتبي<br/><small>1366×768 / 1920×1080</small></td>
+      <td>فتح فوري &lt; 2 ثانية · عمل importmap وiframe srcdoc دون أخطاء</td>
+      <td>معايير ES Modules وBlob URL متوافقة نظرياً مع Firefox الحديث.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>اختبر تحميل الفيديو المضمّن Base64 وتشغيل الترجمة العربية VTT مع NVDA.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-05</td>
+      <td><b>Firefox</b> — لوحي (Tablet)<br/><small>768×1024</small></td>
+      <td>سلاسة التمرير والتنقل بين التبويبات السبعة</td>
+      <td>استخدام خصائص CSS قياسية بدون اعتماد على محرك WebKit فقط.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>تحقّق من تباين حلقات التركيز (:focus-visible) وحفظ التقدّم في localStorage.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-06</td>
+      <td><b>Firefox</b> — هاتف (Mobile)<br/><small>390×844</small></td>
+      <td>سرعة استجابة جيّدة في الوضع النصي والبديل 2D SVG</td>
+      <td>خلو الملفات من روابط خارجية أو خطوط Google Fonts.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>افتح النسخة الخفيفة أو الوضع النصي للتأكّد من سرعة التفاعل على اتصال ضعيف.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-07</td>
+      <td><b>Edge</b> — حاسوب مكتبي<br/><small>1366×768 / 1920×1080</small></td>
+      <td>فتح فوري &lt; 1.5 ثانية · 0 أخطاء Console · طباعة A4 سليمة</td>
+      <td>حزمة HTML5/ESM قياسية وصفر أخطاء TypeScript/ESLint.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>اختبر معاينة الطباعة (Ctrl+P) لورقة العمل والنسخة الخفيفة ودليل المعلم.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-08</td>
+      <td><b>Edge</b> — لوحي (Tablet)<br/><small>768×1024</small></td>
+      <td>تشغيل سلس للمجسم 3D والبديل 2D</td>
+      <td>أحجام أزرار لمس مناسبة (padding &gt;= 8px) وRTL مضبوط.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>اختبر التنقل بين الشهيق والزفير بلوحة المفاتيح وباللمس.</small></td>
+    </tr><tr>
+      <td dir="ltr" style="font-family:monospace;font-weight:700;">CMP-09</td>
+      <td><b>Edge</b> — هاتف (Mobile)<br/><small>390×844</small></td>
+      <td>عدم حدوث تمرير أفقي غير مرغوب للصفحة الرئيسية</td>
+      <td>وسم lang=&quot;ar&quot; dir=&quot;rtl&quot; مفعّل وميتا responsive جاهزة.</td>
+      <td><span style="background:#fef3c7;color:#78350f;padding:2px 7px;border-radius:6px;font-weight:700;">بانتظار اختبار فعلي</span></td>
+      <td><small>تحقّق من عرض تنبيه الخصوصية وشريط تقدّم الطالب بوضوح.</small></td>
+    </tr></tbody>
+        </table>
+      </div>
+      <h2 style="margin:20px 0 8px;font-size:16px;">اختصارات لوحة المفاتيح المدعومة</h2>
+      <table><tbody><tr><td>التنقل بين الأزرار والتبويبات والحقول</td><td dir="ltr" style="font-family:monospace;font-weight:700;">Tab / Shift+Tab</td></tr><tr><td>تفعيل الزر أو اختيار عضو في النموذج 2D/3D</td><td dir="ltr" style="font-family:monospace;font-weight:700;">Enter / Space</td></tr><tr><td>إغلاق النوافذ المنبثقة (الحقيبة، الدليل، السؤال)</td><td dir="ltr" style="font-family:monospace;font-weight:700;">Esc</td></tr><tr><td>اختيار الإجابة السريعة داخل نافذة السؤال في اللعبة</td><td dir="ltr" style="font-family:monospace;font-weight:700;">1 / 2 / 3</td></tr><tr><td>تحريك الشخصية في عالم اللعبة ثلاثي الأبعاد</td><td dir="ltr" style="font-family:monospace;font-weight:700;">WASD / الأسهم</td></tr><tr><td>طباعة الأنشطة الأساسية أو دليل المعلم وسلّم التقدير</td><td dir="ltr" style="font-family:monospace;font-weight:700;">Ctrl + P</td></tr></tbody></table>
+      <h2 style="margin:20px 0 8px;font-size:16px;">بطاقة اعتماد المختبِر البشري (NVDA / VoiceOver)</h2>
+      <div class="signoff">
+        <div class="field"><b>اسم المختبِر:</b></div>
+        <div class="field"><b>قارئ الشاشة والإصدار:</b></div>
+        <div class="field"><b>المتصفح ونظام التشغيل:</b></div>
+        <div class="field"><b>تاريخ الاختبار والنتيجة النهائية:</b></div>
+      </div>
+    </main>
+  </body>
+</html>

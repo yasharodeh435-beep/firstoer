@@ -1,0 +1,230 @@
+{
+  "reportStandard": "WCAG-2.2-OER-Accessibility-Test-Report-v2.2",
+  "version": "2.2.0",
+  "reportDate": "2026-12-26",
+  "methodologyNote": "تم التحقق الآلي الساكن (Automated Static/DOM Audit) من بنية HTML ووسوم ARIA واختصارات لوحة المفاتيح وانعدام روابط CDN وسلامة جافاسكربت. أما اختبارات الاستماع البشري الفعلية عبر NVDA وVoiceOver واختبارات المتصفحات/الأجهزة الحقيقية فهي موثّقة كحالات جاهزة لتوقيع المختبِر البشري دون تزوير نتائج.",
+  "summary": {
+    "totalCases": 9,
+    "automatedPassed": 9,
+    "manualSignoffPending": 9
+  },
+  "manualTesterSignoff": {
+    "testerName": "",
+    "assistiveTechAndVersion": "",
+    "browserAndOs": "",
+    "testDate": "",
+    "overallResult": "",
+    "notes": ""
+  },
+  "testCases": [
+    {
+      "id": "A11Y-T01",
+      "wcagCriterion": "الخصوصية والعمل دون إنترنت",
+      "area": "zero_cdn_offline",
+      "areaLabel": "العمل دون اتصال وصفر CDN",
+      "testCase": "انعدام أي طلب شبكة خارجي (Zero External Requests)",
+      "procedure": "فصل الإنترنت وفتح DevTools → Network ثم تحميل index.html والتنقل بين الموارد الستة.",
+      "expectedOutcome": "0 طلبات إلى fonts.googleapis.com أو cdn.tailwindcss.com أو cdn.jsdelivr.net، مع عمل CSS وThree.js والصور والفيديو محلياً.",
+      "automatedResult": "passed",
+      "automatedEvidence": "فحص نصي آلي يؤكد خلو جميع ملفات HTML المصدَّرة من روابط CDN، وتضمين oer-offline.css وvendor/three محلياً.",
+      "manualTools": "Chrome DevTools (Offline mode) / Firefox Network",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T02",
+      "wcagCriterion": "WCAG 2.2 — 2.4.1",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "رابط تخطي المحتوى الرئيسي (Skip Link)",
+      "procedure": "الضغط على زر Tab فور فتح الصفحة أو البوابة الموحّدة.",
+      "expectedOutcome": "يظهر رابط «تخطَّ إلى المحتوى الرئيسي» في أعلى اليمين وبضغطة Enter ينتقل التركيز إلى <main>.",
+      "automatedResult": "passed",
+      "automatedEvidence": "وجود صنف .skip-link ورابط #main-content في البوابة والتطبيق الأساسي.",
+      "manualTools": "Keyboard Only (Chrome / Edge / Firefox)",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T03",
+      "wcagCriterion": "WCAG 2.2 — 2.1.1 & 2.4.7",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "التنقل الكامل ومؤشر التركيز المرئي (:focus-visible)",
+      "procedure": "التنقل عبر Tab وShift+Tab بين جميع التبويبات والأزرار وحقول الاختيار دون استخدام الفأرة.",
+      "expectedOutcome": "يظهر إطار تركيز أزرق واضح (3px solid #0284c7) حول كل عنصر تفاعلي بترتيب RTL منطقي.",
+      "automatedResult": "passed",
+      "automatedEvidence": "تعريف قاعدة :focus-visible العالمية داخل oer-offline.css وعدم استخدام outline:none بلا بديل.",
+      "manualTools": "Keyboard Only (Desktop + LMS iframe)",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T04",
+      "wcagCriterion": "WCAG 2.2 — 2.1.2 & 4.1.2",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "النوافذ الحوارية (role=dialog) ومفتاح Esc واختصارات 1/2/3",
+      "procedure": "فتح نافذة السؤال أو مركز الحوكمة، استخدام 1/2/3 للاختيار وEnter للمتابعة ثم Esc للإغلاق.",
+      "expectedOutcome": "عدم حدوث مصيدة لوحة مفاتيح (Keyboard Trap)، وإغلاق جميع النوافذ عبر مفتاح Esc.",
+      "automatedResult": "passed",
+      "automatedEvidence": "مستمعات keydown لمفتاح Escape وrole=\"dialog\" وaria-modal=\"true\" في النوافذ التفاعلية.",
+      "manualTools": "NVDA + Chrome / VoiceOver + Safari",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T05",
+      "wcagCriterion": "WCAG 2.2 — 2.1.1 & 4.1.2",
+      "area": "keyboard",
+      "areaLabel": "لوحة المفاتيح",
+      "testCase": "استكشاف البديل ثنائي الأبعاد (2D SVG) دون WebGL",
+      "procedure": "الانتقال بـ Tab إلى أعضاء الجهاز التنفسي في نموذج SVG وضغط Enter أو Space وتجربة زري الشهيق والزفير.",
+      "expectedOutcome": "يُحدَّث شرح العضو وحالة التنفس فوراً ويُعلن لقارئ الشاشة عبر aria-live=\"polite\".",
+      "automatedResult": "passed",
+      "automatedEvidence": "وجود tabindex وrole=\"button\" وonKeyDown (Enter/Space) وaria-live=\"polite\" في Worksheet3DViewer وورقة العمل المستقلة.",
+      "manualTools": "Keyboard Only + NVDA / VoiceOver",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T06",
+      "wcagCriterion": "WCAG 2.2 — 4.1.3",
+      "area": "screen_reader",
+      "areaLabel": "قارئ الشاشة",
+      "testCase": "إعلان التغذية الراجعة التكيفية ونتائج التقويم (aria-live)",
+      "procedure": "اختيار إجابة خاطئة ثم صحيحة في الوضع النصي أو الاختبار القبلي/الختامي مع تشغيل قارئ الشاشة.",
+      "expectedOutcome": "يقرأ قارئ الشاشة التغذية الراجعة التفسيرية تلقائياً دون الحاجة لتحريك المؤشر.",
+      "automatedResult": "passed",
+      "automatedEvidence": "وسم role=\"status\" وaria-live=\"polite\" على مناطق الرسائل التصحيحية والنتائج.",
+      "manualTools": "NVDA (Windows) / VoiceOver (macOS & iOS)",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T07",
+      "wcagCriterion": "WCAG 2.2 — 3.1.1 & 4.1.2",
+      "area": "screen_reader",
+      "areaLabel": "قارئ الشاشة",
+      "testCase": "إعلان اللغة واتجاه القراءة (lang=ar dir=rtl) وبنية العناوين",
+      "procedure": "فحص قراءة النطق العربي وتنقل قارئ الشاشة بين العناوين (H) والمعالم (<header>, <nav>, <main>).",
+      "expectedOutcome": "يستخدم قارئ الشاشة النطق العربي السليم ويتنقل بين المعالم الرئيسية والتبويبات (role=tablist/tab).",
+      "automatedResult": "passed",
+      "automatedEvidence": "جميع ملفات HTML المصدَّرة تحتوي lang=\"ar\" dir=\"rtl\" و<title> ومعلم <main>.",
+      "manualTools": "NVDA + Firefox / VoiceOver + Safari",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T08",
+      "wcagCriterion": "WCAG 2.2 — 1.1.1 & 1.2.2",
+      "area": "media_alt",
+      "areaLabel": "الوسائط والنص البديل",
+      "testCase": "النص البديل للصور (alt) وترجمة الفيديو العربية (VTT/SRT) والنص الكامل",
+      "procedure": "تشغيل الفيديو مع إيقاف الصوت والتحقق من ظهور الترجمة، ومراجعة النص البديل لجميع صور القصة والورقة.",
+      "expectedOutcome": "كل صورة تعليمية لها alt وصفي عربي، والفيديو مزوّد بترجمة WebVTT/SRT ونص كامل قابل للبحث.",
+      "automatedResult": "passed",
+      "automatedEvidence": "تم التحقق من توليد subtitles-ar.vtt وsubtitles-ar.srt ووجود سمة alt لجميع الصور المضمَّنة.",
+      "manualTools": "NVDA / VoiceOver + Visual Caption Check",
+      "manualStatus": "pending-human-signoff"
+    },
+    {
+      "id": "A11Y-T09",
+      "wcagCriterion": "WCAG 2.2 — 2.3.3 & 1.4.4",
+      "area": "visual_print",
+      "areaLabel": "تقليل الحركة والطباعة",
+      "testCase": "احترام تقليل الحركة (prefers-reduced-motion) وجودة الطباعة (A4)",
+      "procedure": "تفعيل تقليل الحركة من إعدادات النظام وتجربة تكبير المتصفح 200% وطباعة ورقة العمل والدليل (Ctrl+P).",
+      "expectedOutcome": "تتوقف الحركات الانتقالية المزعجة، ويبقى النص مقروءاً دون قصّ، وتختفي أزرار .no-print عند الطباعة.",
+      "automatedResult": "passed",
+      "automatedEvidence": "تضمين @media (prefers-reduced-motion: reduce) و@media print داخل oer-offline.css.",
+      "manualTools": "System Settings + Browser Print Preview",
+      "manualStatus": "pending-human-signoff"
+    }
+  ],
+  "compatibilityPerfMatrix": [
+    {
+      "id": "CMP-01",
+      "browser": "Chrome",
+      "device": "حاسوب مكتبي",
+      "viewport": "1366×768 / 1920×1080",
+      "automatedCheck": "فحص بناء Vite وسلامة جافاسكربت (vm.Script) وصفر CDN ناجح.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "فتح فوري < 1.5 ثانية (محلياً) · 0 أخطاء Console",
+      "notes": "اختبر القصة والفيديو وورقة العمل واللعبة 3D والتبديل للبديل 2D ومؤشر التقدّم."
+    },
+    {
+      "id": "CMP-02",
+      "browser": "Chrome",
+      "device": "لوحي (Tablet)",
+      "viewport": "768×1024",
+      "automatedCheck": "تجاوب Tailwind CSS v4 (md/lg grid) وميتا viewport مفعّلة.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "التحكم باللمس واضح · عدم قصّ الأشرطة أو الجداول",
+      "notes": "تحقّق من أزرار اللمس في اللعبة 3D وسهولة تمرير الجداول أفقياً."
+    },
+    {
+      "id": "CMP-03",
+      "browser": "Chrome",
+      "device": "هاتف (Mobile)",
+      "viewport": "390×844",
+      "automatedCheck": "وجود overflow-x-auto على الجداول وflex-wrap على شريط التبويبات.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "قراءة مريحة دون تكبير قسري · النسخة الخفيفة للطباعة متاحة",
+      "notes": "يُوصى باختبار تبويب 7 (النسخة الخفيفة) على الأجهزة ذات الذاكرة المحدودة."
+    },
+    {
+      "id": "CMP-04",
+      "browser": "Firefox",
+      "device": "حاسوب مكتبي",
+      "viewport": "1366×768 / 1920×1080",
+      "automatedCheck": "معايير ES Modules وBlob URL متوافقة نظرياً مع Firefox الحديث.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "فتح فوري < 2 ثانية · عمل importmap وiframe srcdoc دون أخطاء",
+      "notes": "اختبر تحميل الفيديو المضمّن Base64 وتشغيل الترجمة العربية VTT مع NVDA."
+    },
+    {
+      "id": "CMP-05",
+      "browser": "Firefox",
+      "device": "لوحي (Tablet)",
+      "viewport": "768×1024",
+      "automatedCheck": "استخدام خصائص CSS قياسية بدون اعتماد على محرك WebKit فقط.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "سلاسة التمرير والتنقل بين التبويبات السبعة",
+      "notes": "تحقّق من تباين حلقات التركيز (:focus-visible) وحفظ التقدّم في localStorage."
+    },
+    {
+      "id": "CMP-06",
+      "browser": "Firefox",
+      "device": "هاتف (Mobile)",
+      "viewport": "390×844",
+      "automatedCheck": "خلو الملفات من روابط خارجية أو خطوط Google Fonts.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "سرعة استجابة جيّدة في الوضع النصي والبديل 2D SVG",
+      "notes": "افتح النسخة الخفيفة أو الوضع النصي للتأكّد من سرعة التفاعل على اتصال ضعيف."
+    },
+    {
+      "id": "CMP-07",
+      "browser": "Edge",
+      "device": "حاسوب مكتبي",
+      "viewport": "1366×768 / 1920×1080",
+      "automatedCheck": "حزمة HTML5/ESM قياسية وصفر أخطاء TypeScript/ESLint.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "فتح فوري < 1.5 ثانية · 0 أخطاء Console · طباعة A4 سليمة",
+      "notes": "اختبر معاينة الطباعة (Ctrl+P) لورقة العمل والنسخة الخفيفة ودليل المعلم."
+    },
+    {
+      "id": "CMP-08",
+      "browser": "Edge",
+      "device": "لوحي (Tablet)",
+      "viewport": "768×1024",
+      "automatedCheck": "أحجام أزرار لمس مناسبة (padding >= 8px) وRTL مضبوط.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "تشغيل سلس للمجسم 3D والبديل 2D",
+      "notes": "اختبر التنقل بين الشهيق والزفير بلوحة المفاتيح وباللمس."
+    },
+    {
+      "id": "CMP-09",
+      "browser": "Edge",
+      "device": "هاتف (Mobile)",
+      "viewport": "390×844",
+      "automatedCheck": "وسم lang=\"ar\" dir=\"rtl\" مفعّل وميتا responsive جاهزة.",
+      "manualStatus": "pending-human-signoff",
+      "perfTarget": "عدم حدوث تمرير أفقي غير مرغوب للصفحة الرئيسية",
+      "notes": "تحقّق من عرض تنبيه الخصوصية وشريط تقدّم الطالب بوضوح."
+    }
+  ]
+}
